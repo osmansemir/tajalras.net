@@ -15,6 +15,7 @@ import {
 export default async function FeaturedSection() {
   const products = await getFeaturedProducts();
   return (
+    // TODO: fix scrolling featured cards in mobile screens
     <section className="w-full flex flex-col bg-card py-10 px-10 space-y-10 ">
       <h2 className="text-lg max-md:text-center">FEATURED PRODUCTS</h2>
       <div className="flex justify-around overflow-auto gap-3">

@@ -24,19 +24,19 @@ export default function ContactSection() {
         </p>
         <p>
           <strong>Email: </strong>
-          <Link href="mailto:admin@tajalras.net" className="underline">
-            info@tajalras.net
+          <Link href="mailto:saeed@tajalras.net" className="underline">
+            saeed@tajalras.net
           </Link>
         </p>
         <p>
-          <strong>Whatsapp: </strong> +971 58 215 1990
+          <strong>Whatsapp: </strong> +971 58 642 5868
         </p>
       </div>
       <Button
         className="sm:mx-auto bg-green-600 hover:bg-green-500 duration-75 dark:text-white ease-in-out"
         asChild
       >
-        <Link href="https://wa.me/+971582151990">
+        <Link href="https://wa.me/+971586425868">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
