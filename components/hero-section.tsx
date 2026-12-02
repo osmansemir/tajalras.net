@@ -1,4 +1,4 @@
-import { Globe } from "@/components/ui/globe";
+import LazyGlobe from "@/components/lazy-globe";
 import { TypewriterEffectSmooth } from "@/components/ui/typewriter-effect";
 
 export default function HeroSection() {
@@ -20,7 +20,7 @@ export default function HeroSection() {
       </div>
       <div className="flex flex-col  justify-center items-center ">
         <div className="relative w-70 md:w-100 min-h-70 md:min-h-100 ">
-          <Globe />
+          <LazyGlobe />
         </div>
         <p className="text-center text-muted-foreground">
           Connecting You to Trusted Suppliers Across the Globe

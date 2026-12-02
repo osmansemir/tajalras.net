@@ -1,4 +1,5 @@
 import { getFeaturedProducts } from "@/lib/data";
+import { cloudinaryUrl } from "@/lib/utils";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import {
@@ -19,9 +20,9 @@ export default async function FeaturedSection() {
     <section className="w-full flex flex-col bg-card py-10 px-10 space-y-10 ">
       <h2 className="text-lg max-md:text-center">FEATURED PRODUCTS</h2>
       <div className="flex justify-around overflow-auto gap-3">
-        {products.map((product, i) => {
+        {products.map((product) => {
           return (
-            <div key={i}>
+            <div key={product.id}>
               <Dialog
                 transition={{
                   type: "spring",
@@ -31,9 +32,11 @@ export default async function FeaturedSection() {
               >
                 <DialogTrigger className="flex shadow-sm hover:shadow-xl shrink-0 w-50 md:w-75 flex-col overflow-hidden border  bg-background hover:bg-secondary">
                   <DialogImage
-                    src={product.img}
+                    src={cloudinaryUrl(product.img, 600)}
                     alt=""
                     className="h-36 md:h-50 w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="flex grow flex-row items-end justify-between p-3">
                     <div>
@@ -48,7 +51,7 @@ export default async function FeaturedSection() {
                 <DialogContainer className="pt-10" overlayClassName="">
                   <DialogContent className="relative flex w-9/10 md:w-xl min-h-100 max-h-full mx-auto flex-col overflow-y-auto py-5 border bg-background  ">
                     <DialogImage
-                      src={product.img}
+                      src={cloudinaryUrl(product.img, 800)}
                       alt=""
                       className="h-50 md:h-60  object-contain mx-auto"
                     />

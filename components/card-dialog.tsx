@@ -384,9 +384,18 @@ type DialogImageProps = {
   alt: string;
   className?: string;
   style?: React.CSSProperties;
+  loading?: "lazy" | "eager";
+  decoding?: "async" | "sync" | "auto";
 };
 
-function DialogImage({ src, alt, className, style }: DialogImageProps) {
+function DialogImage({
+  src,
+  alt,
+  className,
+  style,
+  loading,
+  decoding,
+}: DialogImageProps) {
   const { uniqueId } = useDialog();
 
   return (
@@ -396,6 +405,8 @@ function DialogImage({ src, alt, className, style }: DialogImageProps) {
       className={cn(className)}
       layoutId={`dialog-img-${uniqueId}`}
       style={style}
+      loading={loading}
+      decoding={decoding}
     />
   );
 }

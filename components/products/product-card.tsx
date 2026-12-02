@@ -17,8 +17,8 @@ export default function ProductCard({ product }: { product: Product }) {
           alt={`${product.name}-image`}
           src={product.img}
           fill
-          className="z-0"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="z-0 object-cover"
+          sizes="(max-width: 480px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, (max-width: 1800px) 25vw, 16vw"
           loading="lazy"
         />
       </div>

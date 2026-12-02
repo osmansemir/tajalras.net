@@ -9,10 +9,9 @@ export default function About() {
             alt="Two men shaking hands"
             src="https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg"
             fill
-            className="z-0"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            loading="lazy"
-            objectFit="cover"
+            className="z-0 object-cover"
+            sizes="(max-width: 1024px) 90vw, 50vw"
+            preload
           />
         </div>
         <h1 className="font-sans text-3xl">

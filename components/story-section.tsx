@@ -10,10 +10,9 @@ export default function Story() {
             alt="Two men shaking hands"
             src="https://images.pexels.com/photos/33175650/pexels-photo-33175650.jpeg"
             fill
-            className="z-0"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="z-0 object-cover"
+            sizes="50vw"
             loading="lazy"
-            objectFit="cover"
           />
         </div>
       </div>
@@ -28,8 +27,8 @@ export default function Story() {
               alt="Two men shaking hands"
               src="https://images.pexels.com/photos/33175650/pexels-photo-33175650.jpeg"
               fill
-              className="z-0"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="z-0 object-cover"
+              sizes="100vw"
               loading="lazy"
             />
           </div>

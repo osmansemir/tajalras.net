@@ -17,7 +17,7 @@ const GLOBE_CONFIG: COBEOptions = {
   theta: 0.3,
   dark: 1,
   diffuse: 0.4,
-  mapSamples: 16000,
+  mapSamples: 10000,
   mapBrightness: 1.2,
   baseColor: [166 / 255, 124 / 255, 82 / 255],
   markerColor: [100 / 255, 200 / 255, 200 / 255],
@@ -40,8 +40,6 @@ export function Globe({
   className?: string;
   config?: COBEOptions;
 }) {
-  let phi = 0;
-  let width = 0;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerInteracting = useRef<number | null>(null);
   const pointerInteractionMovement = useRef(0);
@@ -69,29 +67,45 @@ export function Globe({
   };
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    // Cap the pixel ratio: 3x screens would otherwise render 2.25x the pixels.
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let phi = 0;
+    let width = canvas.offsetWidth;
+
     const onResize = () => {
-      if (canvasRef.current) {
-        width = canvasRef.current.offsetWidth;
-      }
+      width = canvas.offsetWidth;
     };
-
     window.addEventListener("resize", onResize);
-    onResize();
 
-    const globe = createGlobe(canvasRef.current!, {
+    const globe = createGlobe(canvas, {
       ...config,
-      width: width * 2,
-      height: width * 2,
+      devicePixelRatio: dpr,
+      width: width * dpr,
+      height: width * dpr,
       onRender: (state) => {
-        if (!pointerInteracting.current) phi += 0.005;
+        if (!pointerInteracting.current && !reduceMotion) phi += 0.005;
         state.phi = phi + rs.get();
-        state.width = width * 2;
-        state.height = width * 2;
+        state.width = width * dpr;
+        state.height = width * dpr;
       },
     });
 
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0);
+    // Stop rendering frames while the globe is scrolled out of view.
+    const observer = new IntersectionObserver(([entry]) => {
+      globe.toggle(entry.isIntersecting);
+    });
+    observer.observe(canvas);
+
+    const fadeIn = setTimeout(() => (canvas.style.opacity = "1"), 0);
     return () => {
+      clearTimeout(fadeIn);
+      observer.disconnect();
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
