@@ -1,5 +1,7 @@
 import { getFeaturedProducts } from "@/lib/data";
-import { cloudinaryUrl } from "@/lib/utils";
+import { cloudinaryUrl, productHref, shortDescription } from "@/lib/utils";
+import { productInquiryLink } from "@/lib/site";
+import WhatsappIcon from "./whatsapp-icon";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import {
@@ -70,7 +72,28 @@ export default async function FeaturedSection() {
                           exit: { opacity: 0, scale: 0.8, y: -50 },
                         }}
                       >
-                        <p className="mt-2 ">{product.desc}</p>
+                        <p className="mt-2 ">{shortDescription(product)}</p>
+                        <div className="mt-6 flex flex-wrap items-center gap-4 font-sans">
+                          <Button
+                            className="bg-green-600 hover:bg-green-500 duration-75 text-white ease-in-out"
+                            asChild
+                          >
+                            <a
+                              href={productInquiryLink(product)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <WhatsappIcon />
+                              Enquire
+                            </a>
+                          </Button>
+                          <Link
+                            href={productHref(product)}
+                            className="text-primary hover:underline"
+                          >
+                            View details →
+                          </Link>
+                        </div>
                       </DialogDescription>
                     </div>
                     <DialogClose className="  bg-primary p-4 hover:bg-primary/90" />

@@ -30,3 +30,28 @@ export const cloudinaryUrl = (src: string, width: number) => {
     `/image/upload/f_auto,q_auto,w_${width}/`,
   );
 };
+
+// "construction steel" -> "Construction Steel"
+export const titleCase = (str: string) =>
+  str.replace(/\b\w/g, (char) => char.toUpperCase());
+
+// Product URLs look like /products/9-construction-steel. The leading id is
+// what's looked up; the name part is for readability and SEO.
+export const productSlug = (product: { id: number; name: string }) =>
+  `${product.id}-${generateSlug(product.name)}`;
+
+export const productHref = (product: { id: number; name: string }) =>
+  `/products/${productSlug(product)}`;
+
+// Card text: the hand-written short_desc, or for products without one, the
+// first sentence of the full description cut to ~90 characters.
+export const shortDescription = (product: {
+  desc: string;
+  short_desc: string | null;
+}) => {
+  if (product.short_desc?.trim()) return product.short_desc.trim();
+  const firstSentence = product.desc.split(/(?<=[.;!?])\s|\n/)[0].trim();
+  return firstSentence.length > 90
+    ? `${firstSentence.slice(0, 87).trimEnd()}...`
+    : firstSentence;
+};

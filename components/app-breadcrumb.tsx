@@ -10,12 +10,16 @@ import {
 } from "@/components/ui/breadcrumb";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 export default function AppBreadcrumb() {
   const params = useSearchParams();
   const category = params.get("category");
   const isMobile = useIsMobile();
+  const pathname = usePathname();
+
+  // Product detail pages render their own full breadcrumb.
+  if (pathname !== "/products") return null;
 
   return (
     <Breadcrumb className="grow">

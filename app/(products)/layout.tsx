@@ -8,6 +8,7 @@ import {
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import AppBreadcrumb from "@/components/app-breadcrumb";
+import { Suspense } from "react";
 
 export default function Layout({
   children,
@@ -26,7 +27,11 @@ export default function Layout({
               orientation="vertical"
               className="mr-2 data-[orientation=vertical]:h-4"
             />
-            <AppBreadcrumb />
+            {/* useSearchParams needs a Suspense boundary so static pages
+                (e.g. product details) can still be prerendered. */}
+            <Suspense fallback={null}>
+              <AppBreadcrumb />
+            </Suspense>
           </header>
           {children}
           <Footer />

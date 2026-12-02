@@ -10,7 +10,8 @@ const REVALIDATE_SECONDS = 3600;
 const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
 
 // Only the columns the UI renders; avoids sending the `tsv` search vector etc.
-const PRODUCT_COLUMNS = "id, name, desc, img, category, subCategory";
+const PRODUCT_COLUMNS =
+  "id, name, desc, short_desc, img, category, subCategory";
 
 // The cached functions below THROW on failure, because unstable_cache does not
 // store thrown errors — so a failed query is retried on the next request
@@ -33,7 +34,7 @@ const cachedAllProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["all-products"],
+  ["all-products-v2"],
   CACHE_OPTIONS,
 );
 
@@ -46,7 +47,7 @@ const cachedFeaturedProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["featured-products"],
+  ["featured-products-v2"],
   CACHE_OPTIONS,
 );
 
@@ -110,7 +111,7 @@ const cachedSearchProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["search-products"],
+  ["search-products-v2"],
   CACHE_OPTIONS,
 );
 
@@ -124,7 +125,21 @@ const cachedProductsByCategory = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["products-by-category"],
+  ["products-by-category-v2"],
+  CACHE_OPTIONS,
+);
+
+const cachedProductById = unstable_cache(
+  async (id: number) => {
+    const { data, error } = await getSupabase()
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .eq("id", id)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    return data;
+  },
+  ["product-by-id-v2"],
   CACHE_OPTIONS,
 );
 
@@ -160,4 +175,8 @@ export function getProductsbyCategory(slugCategory: string) {
     [],
     "Error fetching products",
   );
+}
+
+export function getProductById(id: number) {
+  return orEmpty(cachedProductById(id), null, "Error fetching product");
 }

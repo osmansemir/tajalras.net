@@ -190,6 +190,11 @@ function DialogContent({ children, className, style }: DialogContent) {
       document.body.style.overflow = "";
       triggerRef.current?.focus();
     }
+    // Also unlock scrolling if the dialog unmounts while open (e.g. the
+    // "View details" link navigates away).
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen, triggerRef]);
 
   return (
@@ -255,6 +260,8 @@ function DialogContainer({
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("overflow-hidden");
+      drawerWrapper.forEach((wrapper) => wrapper?.classList.remove("open"));
     };
   }, [isOpen]); //eslint-disable-line
 

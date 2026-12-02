@@ -6,6 +6,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarHeader,
+  SidebarInput,
   SidebarRail,
 } from "@/components/ui/sidebar";
 import SidebarInside from "./sidebar-inside";
@@ -19,7 +20,21 @@ export function AppSidebar({
   return (
     <Sidebar {...props}>
       <SidebarHeader>
-        <SearchForm className="mt-5" />
+        {/* SearchForm reads useSearchParams; the boundary keeps static
+            pages prerenderable. */}
+        <React.Suspense
+          fallback={
+            <div className="mt-5 px-2">
+              <SidebarInput
+                disabled
+                placeholder="Search the Products..."
+                className="pl-8"
+              />
+            </div>
+          }
+        >
+          <SearchForm className="mt-5" />
+        </React.Suspense>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>

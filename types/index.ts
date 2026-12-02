@@ -2,6 +2,7 @@ export type Product = {
   name: string;
   id: number;
   desc: string;
+  short_desc: string | null;
   img: string;
   category: string;
   subCategory: string;
