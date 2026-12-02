@@ -1,122 +1,163 @@
+import { unstable_cache } from "next/cache";
 import { CategoryMap, RawCategory } from "@/types";
-import { createClient } from "@/lib/supabase/server";
+import { getSupabase } from "@/lib/supabase/public";
 
 const PAGE_LIMIT = 10;
 
+// How long cached query results are reused before Supabase is queried again.
+// Call `revalidateTag("products")` (e.g. from a webhook) to refresh sooner.
+const REVALIDATE_SECONDS = 3600;
+const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
+
+// Only the columns the UI renders; avoids sending the `tsv` search vector etc.
+const PRODUCT_COLUMNS = "id, name, desc, img, category, subCategory";
+
+// The cached functions below THROW on failure, because unstable_cache does not
+// store thrown errors — so a failed query is retried on the next request
+// instead of being cached as an empty result. The exported wrappers catch the
+// error outside the cache and fall back to an empty value for the UI.
+async function orEmpty<T>(promise: Promise<T>, fallback: T, label: string) {
+  try {
+    return await promise;
+  } catch (error) {
+    console.log(label, error instanceof Error ? error.message : error);
+    return fallback;
+  }
+}
+
+const cachedAllProducts = unstable_cache(
+  async () => {
+    const { data, error } = await getSupabase()
+      .from("products")
+      .select(PRODUCT_COLUMNS);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+  ["all-products"],
+  CACHE_OPTIONS,
+);
+
+const cachedFeaturedProducts = unstable_cache(
+  async () => {
+    const { data, error } = await getSupabase()
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .eq("featured", true);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+  ["featured-products"],
+  CACHE_OPTIONS,
+);
+
+const cachedPageCount = unstable_cache(
+  async () => {
+    const { count, error } = await getSupabase()
+      .from("products")
+      .select("id", { count: "exact", head: true });
+    if (error) throw new Error(error.message);
+    return count ? Math.ceil(count / PAGE_LIMIT) : 0;
+  },
+  ["page-count"],
+  CACHE_OPTIONS,
+);
+
+const cachedCategories = unstable_cache(
+  async () => {
+    const { data: rawData, error } = await getSupabase()
+      .from("products")
+      .select("category, subCategory")
+      .order("category", { ascending: true });
+    if (error) throw new Error(error.message);
+
+    if (!rawData || rawData.length === 0) return [];
+
+    const categoryMap = rawData.reduce(
+      (acc: CategoryMap, currentItem: RawCategory) => {
+        const { category, subCategory } = currentItem;
+        if (!acc[category]) {
+          acc[category] = {
+            category: category,
+            subCategories: [],
+          };
+        }
+        const currentCategory = acc[category];
+        if (
+          subCategory &&
+          !currentCategory.subCategories.includes(subCategory)
+        ) {
+          currentCategory.subCategories.push(subCategory);
+        }
+        return acc;
+      },
+      {} as CategoryMap,
+    );
+    return Object.values(categoryMap);
+  },
+  ["categories"],
+  CACHE_OPTIONS,
+);
+
+// unstable_cache includes the function arguments in the cache key, so each
+// search string / category gets its own cache entry.
+const cachedSearchProducts = unstable_cache(
+  async (searchString: string) => {
+    const sanitizedQuery = searchString.trim().split(/\s+/).join(" & ");
+    const { data, error } = await getSupabase()
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .textSearch("tsv", sanitizedQuery);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+  ["search-products"],
+  CACHE_OPTIONS,
+);
+
+const cachedProductsByCategory = unstable_cache(
+  async (slugCategory: string) => {
+    const category = slugCategory.replace(/\-/g, " ");
+    const { data, error } = await getSupabase()
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .eq("subCategory", category);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+  ["products-by-category"],
+  CACHE_OPTIONS,
+);
+
 export async function getProducts(category: string, searchString: string) {
-  if (searchString) {
-    const products = await searchProducts(searchString);
-    return products;
-  }
-
-  if (category) {
-    const products = await getProductsbyCategory(category);
-    return products;
-  }
-
-  const supabase = await createClient();
-  const { data: products, error } = await supabase.from("products").select();
-
-  if (error) {
-    console.log("Error Fetching Products", error.message);
-    return [];
-  }
-
-  return products;
+  if (searchString) return searchProducts(searchString);
+  if (category) return getProductsbyCategory(category);
+  return orEmpty(cachedAllProducts(), [], "Error fetching products");
 }
 
-export async function getFeaturedProducts() {
-  const supabase = await createClient();
-  const { data: products, error } = await supabase
-    .from("products")
-    .select()
-    .eq("featured", true);
-
-  if (error) {
-    console.log("Error Fetching Products", error.message);
-    return [];
-  }
-
-  return products;
+export function getFeaturedProducts() {
+  return orEmpty(cachedFeaturedProducts(), [], "Error fetching products");
 }
 
-export async function getPageCount() {
-  const supabase = await createClient();
-  const { count, error } = await supabase
-    .from("products")
-    .select("*", { count: "exact", head: true });
-
-  if (error) {
-    console.log("Error fetching from server", error);
-    return 0;
-  }
-
-  const pages = count && Math.ceil(count / PAGE_LIMIT);
-  return pages;
+export function getPageCount() {
+  return orEmpty(cachedPageCount(), 0, "Error fetching page count");
 }
 
-export async function getCategories() {
-  const supabase = await createClient();
-  const { data: rawData, error } = await supabase
-    .from("products")
-    .select("category, subCategory")
-    .order("category", { ascending: true });
+export function getCategories() {
+  return orEmpty(cachedCategories(), [], "Error fetching categories");
+}
 
-  if (error) {
-    console.log("Error fetching from server", error);
-    return [];
-  }
-
-  if (!rawData || rawData.length === 0) return [];
-
-  const categoryMap = rawData.reduce(
-    (acc: CategoryMap, currentItem: RawCategory) => {
-      const { category, subCategory } = currentItem;
-      if (!acc[category]) {
-        acc[category] = {
-          category: category,
-          subCategories: [],
-        };
-      }
-      const currentCategory = acc[category];
-      if (subCategory && !currentCategory.subCategories.includes(subCategory)) {
-        currentCategory.subCategories.push(subCategory);
-      }
-      return acc;
-    },
-    {} as CategoryMap,
+export function searchProducts(searchString: string) {
+  return orEmpty(
+    cachedSearchProducts(searchString),
+    [],
+    "Error searching products",
   );
-  return Object.values(categoryMap);
 }
 
-export async function searchProducts(searchString: string) {
-  const sanitizedQuery = searchString.trim().split(/\s+/).join(" & ");
-  const supabase = await createClient();
-  const { data: products, error } = await supabase
-    .from("products")
-    .select()
-    .textSearch("tsv", sanitizedQuery);
-
-  if (error) {
-    console.log("Error fetching products", error.message);
-    return [];
-  }
-
-  return products;
-}
-
-export async function getProductsbyCategory(slugCategory: string) {
-  const category = slugCategory.replace(/\-/g, " ");
-  const supabase = await createClient();
-  const { data: products, error } = await supabase
-    .from("products")
-    .select()
-    .eq("subCategory", category);
-
-  if (error) {
-    console.log("Error fetching products", error.message);
-    return [];
-  }
-
-  return products;
+export function getProductsbyCategory(slugCategory: string) {
+  return orEmpty(
+    cachedProductsByCategory(slugCategory),
+    [],
+    "Error fetching products",
+  );
 }
