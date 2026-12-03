@@ -1,6 +1,5 @@
 "use client";
 import { SidebarMenuSubButton, useSidebar } from "@/components/ui/sidebar";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { generateSlug, titleCase } from "@/lib/utils";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -13,8 +12,7 @@ export default function SubCategoryItem({
   const subCategorySlug = generateSlug(subCategory);
   const params = useSearchParams();
   const category = params.get("category") || "";
-  const { setOpenMobile } = useSidebar();
-  const isMobile = useIsMobile();
+  const { setOpenMobile, isMobile } = useSidebar();
 
   const handleClick = () => {
     if (isMobile) setOpenMobile(false);

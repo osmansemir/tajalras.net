@@ -25,10 +25,10 @@ export default function Footer() {
 
         <nav aria-label="Footer">
           <h2 className="font-semibold text-sm">Links</h2>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          <ul className="mt-2 text-sm text-muted-foreground">
             {LINKS.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} className="hover:text-primary hover:underline">
+                <Link href={href} className="inline-block py-1 hover:text-primary hover:underline">
                   {label}
                 </Link>
               </li>
@@ -38,11 +38,11 @@ export default function Footer() {
 
         <div>
           <h2 className="font-semibold text-sm">Contact</h2>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          <ul className="mt-2 text-sm text-muted-foreground">
             <li>
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="break-all hover:text-primary hover:underline"
+                className="inline-block break-all py-1 hover:text-primary hover:underline"
               >
                 {CONTACT.email}
               </a>
@@ -52,13 +52,13 @@ export default function Footer() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary hover:underline"
+                className="inline-block py-1 hover:text-primary hover:underline"
               >
                 {CONTACT.whatsappDisplay}
               </a>
             </li>
             <li>
-              <address className="not-italic">{CONTACT.address}</address>
+              <address className="py-1 not-italic">{CONTACT.address}</address>
             </li>
           </ul>
         </div>

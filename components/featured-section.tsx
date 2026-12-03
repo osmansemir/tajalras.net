@@ -21,7 +21,7 @@ export default async function FeaturedSection() {
         </div>
         <Link
           href="/products"
-          className="shrink-0 text-sm text-primary hover:underline"
+          className="inline-block shrink-0 py-1 text-sm text-primary hover:underline"
         >
           Browse all products →
         </Link>
