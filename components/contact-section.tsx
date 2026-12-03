@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
 import WhatsappIcon from "./whatsapp-icon";
-import { whatsappLink } from "@/lib/site";
+import { CONTACT, whatsappLink } from "@/lib/site";
 
 export default function ContactSection() {
   return (
@@ -26,23 +26,28 @@ export default function ContactSection() {
         </p>
         <p>
           <strong>Email: </strong>
-          <Link href="mailto:saeed@tajalras.net" className="underline">
-            saeed@tajalras.net
+          <Link href={`mailto:${CONTACT.email}`} className="underline">
+            {CONTACT.email}
           </Link>
         </p>
         <p>
-          <strong>Whatsapp: </strong> +971 58 642 5868
+          <strong>Whatsapp: </strong> {CONTACT.whatsappDisplay}
         </p>
       </div>
-      <Button
-        className="sm:mx-auto bg-green-600 hover:bg-green-500 duration-75 dark:text-white ease-in-out"
-        asChild
-      >
-        <Link href={whatsappLink()}>
-          <WhatsappIcon />
-          Whatsapp
-        </Link>
-      </Button>
+      <div className="flex flex-col sm:flex-row sm:justify-center gap-3">
+        <Button
+          className="bg-green-600 hover:bg-green-500 duration-75 dark:text-white ease-in-out"
+          asChild
+        >
+          <Link href={whatsappLink()}>
+            <WhatsappIcon />
+            Whatsapp
+          </Link>
+        </Button>
+        <Button variant="outline" asChild>
+          <Link href="/contact">More contact options</Link>
+        </Button>
+      </div>
     </section>
   );
 }
