@@ -11,7 +11,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import BreadcrumbCollapsed from "@/components/breadcrumb-collapsed";
 import PerfumeDetails from "@/components/products/perfume-details";
 import WhatsappIcon from "@/components/whatsapp-icon";
 import { getBrands, getProductWithPerfume, getProducts } from "@/lib/data";
@@ -82,29 +81,20 @@ export default async function ProductPage({ params }: Props) {
   return (
     <main role="main" className="flex-1 w-full font-sans px-4 md:px-10 py-6">
       <Breadcrumb className="mb-6">
-        <BreadcrumbList className="flex-nowrap md:flex-wrap">
-          {/* Phones: Products and the category fold into a "…" menu. */}
-          <BreadcrumbCollapsed
-            items={[
-              { label: "Products", href: "/products" },
-              { label: titleCase(product.category), href: categoryHref },
-            ]}
-            className="md:hidden"
-          />
-          <BreadcrumbSeparator className="md:hidden" />
-          <BreadcrumbItem className="hidden md:inline-flex">
+        <BreadcrumbList>
+          <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href="/products">Products</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator className="hidden md:block" />
-          <BreadcrumbItem className="hidden md:inline-flex">
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={categoryHref}>{titleCase(product.category)}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator className="hidden md:block" />
-          <BreadcrumbItem className="shrink-0">
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={subCategoryHref}>
                 {titleCase(product.subCategory)}
@@ -112,10 +102,8 @@ export default async function ProductPage({ params }: Props) {
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
-          <BreadcrumbItem className="min-w-0">
-            <BreadcrumbPage className="truncate md:whitespace-normal">
-              {name}
-            </BreadcrumbPage>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{name}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

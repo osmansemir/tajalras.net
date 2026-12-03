@@ -25,7 +25,7 @@ export default async function Layout({
         <AppSidebar />
         <SidebarInset className="flex flex-col">
           <Header />
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+          <header className="flex min-h-16 shrink-0 items-center gap-2 border-b px-4 py-3">
             <SidebarTrigger className="-ml-1" />
             <Separator
               orientation="vertical"

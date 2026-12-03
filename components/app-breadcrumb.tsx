@@ -8,11 +8,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import BreadcrumbCollapsed, { type Crumb } from "@/components/breadcrumb-collapsed";
 import Link from "next/link";
 import { generateSlug, titleCase } from "@/lib/utils";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { Category } from "@/types";
+
+type Crumb = { label: string; href: string };
 
 const categoryHref = (name: string) =>
   `/products?category=${generateSlug(name)}`;
@@ -51,27 +52,20 @@ export default function AppBreadcrumb({
   const current = crumbs[crumbs.length - 1];
 
   return (
-    <Breadcrumb className="grow min-w-0">
-      <BreadcrumbList className="flex-nowrap">
-        {/* Phones: parents fold into a "…" menu. */}
-        {parents.length > 0 && (
-          <>
-            <BreadcrumbCollapsed items={parents} className="md:hidden" />
-            <BreadcrumbSeparator className="md:hidden" />
-          </>
-        )}
+    <Breadcrumb className="grow">
+      <BreadcrumbList>
         {parents.map(({ label, href }) => (
           <Fragment key={href}>
-            <BreadcrumbItem className="hidden md:inline-flex">
+            <BreadcrumbItem>
               <BreadcrumbLink asChild>
                 <Link href={href}>{label}</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className="hidden md:block" />
+            <BreadcrumbSeparator />
           </Fragment>
         ))}
-        <BreadcrumbItem className="min-w-0">
-          <BreadcrumbPage className="truncate">{current.label}</BreadcrumbPage>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{current.label}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
