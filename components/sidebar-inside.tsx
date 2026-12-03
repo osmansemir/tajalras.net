@@ -11,6 +11,7 @@ import {
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import { getCategories } from "@/lib/data";
+import { titleCase } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import SubCategoryItem from "./sub-category-item";
 
@@ -27,7 +28,7 @@ export default async function SidebarInside() {
           <SidebarMenuItem>
             <CollapsibleTrigger asChild>
               <SidebarMenuButton>
-                {category.category.replace(/\b\w/g, (str) => str.toUpperCase())}
+                {titleCase(category.category)}
                 <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
                 <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
               </SidebarMenuButton>

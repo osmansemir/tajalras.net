@@ -95,7 +95,7 @@ const cachedCategories = unstable_cache(
     );
     return Object.values(categoryMap);
   },
-  ["categories"],
+  ["categories-v2"],
   CACHE_OPTIONS,
 );
 

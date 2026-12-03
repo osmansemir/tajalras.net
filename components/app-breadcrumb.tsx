@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Link from "next/link";
+import { titleCase } from "@/lib/utils";
 import { usePathname, useSearchParams } from "next/navigation";
 
 export default function AppBreadcrumb() {
@@ -47,9 +48,7 @@ export default function AppBreadcrumb() {
             <BreadcrumbSeparator className="" />
             <BreadcrumbItem>
               <BreadcrumbPage>
-                {category
-                  .replace(/\b\w/g, (str) => str.toUpperCase())
-                  .replace(/\-/g, " ")}
+                {titleCase(category.replace(/-/g, " "))}
               </BreadcrumbPage>
             </BreadcrumbItem>
           </>

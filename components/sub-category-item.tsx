@@ -1,7 +1,7 @@
 "use client";
 import { SidebarMenuSubButton, useSidebar } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { generateSlug } from "@/lib/utils";
+import { generateSlug, titleCase } from "@/lib/utils";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
@@ -24,7 +24,7 @@ export default function SubCategoryItem({
   return (
     <SidebarMenuSubButton onClick={handleClick} asChild isActive={isActive}>
       <Link href={`/products?category=${subCategorySlug}`}>
-        {subCategory.replace(/\b\w/g, (str) => str.toUpperCase())}
+        {titleCase(subCategory)}
       </Link>
     </SidebarMenuSubButton>
   );

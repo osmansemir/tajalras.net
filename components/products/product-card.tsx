@@ -3,13 +3,7 @@ import Link from "next/link";
 import WhatsappIcon from "@/components/whatsapp-icon";
 import { Button } from "@/components/ui/button";
 import { productInquiryLink } from "@/lib/site";
-import {
-  cn,
-  labelCase,
-  productHref,
-  shortDescription,
-  titleCase,
-} from "@/lib/utils";
+import { cn, productHref, shortDescription, titleCase } from "@/lib/utils";
 import { Product } from "@/types";
 
 // Matches the products listing grid (1 to 6 columns depending on width).
@@ -24,7 +18,7 @@ export default function ProductCard({
   sizes?: string;
 }) {
   const name = titleCase(product.name);
-  const label = labelCase(product.subCategory || product.category);
+  const label = titleCase(product.subCategory || product.category);
 
   return (
     // The title link is stretched over the whole card (after:inset-0), so the

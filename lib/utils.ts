@@ -35,14 +35,17 @@ export const cloudinaryUrl = (src: string, width: number) => {
   );
 };
 
-// "construction steel" -> "Construction Steel"
-export const titleCase = (str: string) =>
-  str.replace(/\b\w/g, (char) => char.toUpperCase());
+// Short joining words stay lowercase unless they start the text.
+const SMALL_WORDS = /(\s)(And|Or|Of|The|For|In|On|With|A|An|To)(?=\s|$)/g;
 
-// Like titleCase, but keeps "and" lowercase: "pens and pencils" ->
-// "Pens and Pencils".
-export const labelCase = (str: string) =>
-  titleCase(str.toLowerCase()).replace(/\bAnd\b/g, "and");
+// "construction steel" -> "Construction Steel",
+// "detergents and soaps" -> "Detergents and Soaps".
+export const titleCase = (str: string) =>
+  str
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+    .replace(SMALL_WORDS, (_, space: string, word: string) =>
+      space + word.toLowerCase(),
+    );
 
 // Product URLs look like /products/9-construction-steel. The leading id is
 // what's looked up; the name part is for readability and SEO.
