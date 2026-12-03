@@ -11,7 +11,7 @@ import { getSupabase } from "@/lib/supabase/public";
 const PAGE_LIMIT = 10;
 
 // How long cached query results are reused before Supabase is queried again.
-// Call `revalidateTag("products")` (e.g. from a webhook) to refresh sooner.
+// POST /api/revalidate (called by a Supabase webhook) refreshes it sooner.
 const REVALIDATE_SECONDS = 3600;
 const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
 
