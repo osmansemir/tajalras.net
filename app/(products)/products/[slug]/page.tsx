@@ -15,7 +15,6 @@ import WhatsappIcon from "@/components/whatsapp-icon";
 import { getProductById, getProducts } from "@/lib/data";
 import { productInquiryLink } from "@/lib/site";
 import {
-  cloudinaryUrl,
   generateSlug,
   productHref,
   productSlug,
@@ -52,7 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: titleCase(product.name),
       description,
-      images: [cloudinaryUrl(product.img, 1200)],
+      // Relative path; metadataBase in the root layout makes it absolute.
+      images: [product.img],
     },
   };
 }
