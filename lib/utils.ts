@@ -39,6 +39,11 @@ export const cloudinaryUrl = (src: string, width: number) => {
 export const titleCase = (str: string) =>
   str.replace(/\b\w/g, (char) => char.toUpperCase());
 
+// Like titleCase, but keeps "and" lowercase: "pens and pencils" ->
+// "Pens and Pencils".
+export const labelCase = (str: string) =>
+  titleCase(str.toLowerCase()).replace(/\bAnd\b/g, "and");
+
 // Product URLs look like /products/9-construction-steel. The leading id is
 // what's looked up; the name part is for readability and SEO.
 export const productSlug = (product: { id: number; name: string }) =>
