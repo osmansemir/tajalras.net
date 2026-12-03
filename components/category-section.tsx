@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   Apple,
   HardHat,
+  LayoutGrid,
   type LucideIcon,
   Package,
   PenLine,
@@ -31,7 +32,9 @@ export default async function CategorySection() {
   return (
     <section className="mx-auto w-full max-w-5xl px-5">
       <h2 className="font-sans text-2xl md:text-3xl">Shop by category</h2>
-      <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {/* 2 or 3 columns: the 5 categories plus the "All products" tile fill
+          both layouts with no empty slot. */}
+      <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
         {categories.map(({ category, subCategories }) => {
           const Icon = iconFor(category);
           const count = subCategories.length;
@@ -50,6 +53,18 @@ export default async function CategorySection() {
             </li>
           );
         })}
+        <li>
+          <Link
+            href="/products"
+            className="h-full flex flex-col gap-3 rounded-lg border border-primary/40 bg-primary/5 p-5 hover:border-primary transition-colors"
+          >
+            <LayoutGrid className="size-6 text-primary" aria-hidden="true" />
+            <span className="font-semibold">All products</span>
+            <span className="text-sm text-muted-foreground">
+              Browse the full catalogue →
+            </span>
+          </Link>
+        </li>
       </ul>
     </section>
   );
