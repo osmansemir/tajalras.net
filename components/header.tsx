@@ -2,6 +2,7 @@ import Link from "next/link";
 import TajAlrasLogo from "@/components/taj-alras-logo";
 import MobileDropdown from "@/components/mobile-dropdown";
 import { AnimatedThemeToggler } from "./animated-theme-toggle";
+import { OWN_BRAND_SLUG, brandHref } from "@/lib/site";
 
 export default function Header() {
   return (
@@ -23,6 +24,7 @@ export default function Header() {
         >
           <Link href="/">Home</Link>
           <Link href="/products">Products</Link>
+          <Link href={brandHref({ slug: OWN_BRAND_SLUG })}>Ségôr</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>

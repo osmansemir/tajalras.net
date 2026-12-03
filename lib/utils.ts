@@ -5,10 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// "Ségôr 7.01" -> "segor-7-01": accents are stripped and dots become
+// dashes before anything else that isn't a letter, digit or dash is dropped.
 export const generateSlug = (title: string) => {
   return title
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
     .trim()
+    .replace(/\./g, "-")
     .replace(/[^\w\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
@@ -19,30 +24,20 @@ export const generateRandomWidth = () => {
   return `${num}%`;
 };
 
-// Ask Cloudinary for a resized, auto-format (WebP/AVIF) and auto-quality
-// version of an image. Non-Cloudinary URLs (such as local /images/... paths)
-// are returned unchanged.
-// TRANSITION: product images are moving to local files in /public. Once the
-// migration supabase/migrations/20261203000000_products_local_images.sql is
-// applied, no Cloudinary URLs remain and this helper can be removed.
-export const cloudinaryUrl = (src: string, width: number) => {
-  if (!src.includes("res.cloudinary.com") || !src.includes("/image/upload/")) {
-    return src;
-  }
-  return src.replace(
-    "/image/upload/",
-    `/image/upload/f_auto,q_auto,w_${width}/`,
-  );
-};
-
 // Short joining words stay lowercase unless they start the text.
 const SMALL_WORDS = /(\s)(And|Or|Of|The|For|In|On|With|A|An|To)(?=\s|$)/g;
 
 // "construction steel" -> "Construction Steel",
 // "detergents and soaps" -> "Detergents and Soaps".
+// Capitalises the first letter of each word. Words are split on anything
+// that isn't a letter, digit or apostrophe, so accented letters inside a word
+// stay lowercase ("ségôr" -> "Ségôr", not "SéGôR").
 export const titleCase = (str: string) =>
   str
-    .replace(/\b\w/g, (char) => char.toUpperCase())
+    .replace(
+      /(^|[^\p{L}\p{N}'’])(\p{L})/gu,
+      (_, before: string, char: string) => before + char.toUpperCase(),
+    )
     .replace(SMALL_WORDS, (_, space: string, word: string) =>
       space + word.toLowerCase(),
     );
@@ -67,3 +62,12 @@ export const shortDescription = (product: {
     ? `${firstSentence.slice(0, 87).trimEnd()}...`
     : firstSentence;
 };
+
+// "Eau de Parfum · 50 ml"
+export const perfumeLabel = (perfume: {
+  concentration: string;
+  sizeMl: number | null;
+}) =>
+  [perfume.concentration, perfume.sizeMl ? `${perfume.sizeMl} ml` : null]
+    .filter(Boolean)
+    .join(" · ");

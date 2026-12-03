@@ -11,11 +11,12 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import PerfumeDetails from "@/components/products/perfume-details";
 import WhatsappIcon from "@/components/whatsapp-icon";
-import { getProductById, getProducts } from "@/lib/data";
+import { getBrands, getProductWithPerfume, getProducts } from "@/lib/data";
 import { productInquiryLink } from "@/lib/site";
 import {
-  cloudinaryUrl,
+  cn,
   generateSlug,
   productHref,
   productSlug,
@@ -33,7 +34,7 @@ export async function generateStaticParams() {
 async function getProductFromSlug(slug: string) {
   const id = Number.parseInt(slug, 10);
   if (!Number.isInteger(id) || id <= 0) return null;
-  return getProductById(id);
+  return getProductWithPerfume(id);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -52,7 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: titleCase(product.name),
       description,
-      images: [cloudinaryUrl(product.img, 1200)],
+      // Relative path; metadataBase in the root layout makes it absolute.
+      images: [product.img],
     },
   };
 }
@@ -68,6 +70,12 @@ export default async function ProductPage({ params }: Props) {
   const name = titleCase(product.name);
   const subCategoryHref = `/products?category=${generateSlug(product.subCategory)}`;
   const inquiry = productInquiryLink(product);
+  // Perfume products get extra details; everything else renders as before.
+  const perfume = product.perfume;
+  const brand =
+    perfume && product.brand_id
+      ? ((await getBrands()).find((b) => b.id === product.brand_id) ?? null)
+      : null;
 
   return (
     <main role="main" className="flex-1 w-full font-sans px-4 md:px-10 py-6">
@@ -94,13 +102,19 @@ export default async function ProductPage({ params }: Props) {
       </Breadcrumb>
 
       <div className="grid gap-8 md:grid-cols-2 max-w-6xl mx-auto">
-        <div className="relative w-full aspect-4/3 bg-card border">
+        {/* Perfume box photos are portrait and fill their frame. */}
+        <div
+          className={cn(
+            "relative w-full bg-card border",
+            perfume ? "aspect-4/5 overflow-hidden rounded-lg" : "aspect-4/3",
+          )}
+        >
           <Image
             alt={name}
             src={product.img}
             fill
             preload
-            className="object-contain"
+            className={perfume ? "object-cover" : "object-contain"}
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
@@ -113,6 +127,7 @@ export default async function ProductPage({ params }: Props) {
           >
             {titleCase(product.category)} · {titleCase(product.subCategory)}
           </Link>
+          {perfume && <PerfumeDetails perfume={perfume} brand={brand} />}
           <p className="font-serif whitespace-pre-line leading-relaxed">
             {product.desc}
           </p>

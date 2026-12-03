@@ -34,3 +34,14 @@ export const quoteWhatsappLink = () =>
 
 export const quoteMailtoLink = () =>
   `mailto:${CONTACT.email}?subject=Quote%20request`;
+
+export const brandHref = (brand: { slug: string }) => `/brands/${brand.slug}`;
+
+// WhatsApp chat pre-filled with a wholesale enquiry about a brand.
+export const brandInquiryLink = (brand: { name: string }) =>
+  whatsappLink(
+    `Hi Taj Alras, I'd like a wholesale quote for ${brand.name} fragrances.`,
+  );
+
+// Taj Alras's own fragrance brand, featured on the home page and in the nav.
+export const OWN_BRAND_SLUG = "segor";

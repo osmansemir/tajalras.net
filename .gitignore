@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private SQL (e.g. perfume inspirations) - the repo is public
+supabase/private/

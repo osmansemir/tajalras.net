@@ -6,6 +6,8 @@ export type Product = {
   img: string;
   category: string;
   subCategory: string;
+  // Set for products of a brand (e.g. Ségôr perfumes).
+  brand_id?: number | null;
 };
 
 export type Category = {
@@ -19,3 +21,34 @@ export type RawCategory = {
 };
 
 export type CategoryMap = Record<string, Category>;
+
+export type Brand = {
+  id: number;
+  slug: string;
+  name: string;
+  tagline: string | null;
+  description: string | null;
+  logo_url: string | null;
+};
+
+export type PerfumeGender = "men" | "women" | "unisex";
+
+// perfume_details + default variant + public inspiration, flattened for the UI.
+export type PerfumeInfo = {
+  code: string | null;
+  gender: PerfumeGender;
+  concentration: string;
+  scentFamily: string | null;
+  topNotes: string[];
+  heartNotes: string[];
+  baseNotes: string[];
+  boxColor: string | null;
+  accentColor: string | null;
+  sizeMl: number | null;
+  // Only set when a public inspiration row exists (RLS hides the rest).
+  inspiration: { brand: string; name: string } | null;
+};
+
+export type ProductWithPerfume = Product & {
+  perfume: PerfumeInfo | null;
+};
