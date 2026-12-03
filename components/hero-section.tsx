@@ -1,29 +1,46 @@
+import Link from "next/link";
 import LazyGlobe from "@/components/lazy-globe";
-import { TypewriterEffectSmooth } from "@/components/ui/typewriter-effect";
+import WhatsappIcon from "@/components/whatsapp-icon";
+import { Button } from "@/components/ui/button";
+import { quoteWhatsappLink } from "@/lib/site";
+
+export const HERO_TEXT =
+  "Food, household and personal care, construction materials and more — sourced through a trusted global supplier network and delivered reliably.";
 
 export default function HeroSection() {
-  const words = [
-    { text: "Crowning" },
-    { text: "Your" },
-    { text: "Business" },
-    { text: "with" },
-    { text: "Quality" },
-  ];
   return (
-    <section className="w-full px-10 lg:px-0 pb-20 lg:w-4/5 grid sm:grid-cols-2 ">
-      <div className="flex flex-col justify-center items-center lg:min-h-80 py-10">
-        <h1 className="text-6xl font-bold md:text-7xl pb-2 font-sans">
-          Taj Alras
+    <section className="mx-auto w-full max-w-5xl px-5 grid gap-10 md:grid-cols-2 md:items-center">
+      <div>
+        <p className="text-sm text-primary">
+          Taj Alras Goods Wholesalers L.L.C.
+        </p>
+        <h1 className="mt-3 font-sans text-4xl md:text-5xl text-balance">
+          Wholesale supply for UAE businesses since 2003
         </h1>
-        <p className="text-lg md:text-2xl pb-2">Goods Wholesalers L.L.C</p>
-        <TypewriterEffectSmooth words={words} />
+        <p className="mt-4 text-muted-foreground">{HERO_TEXT}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button asChild>
+            <Link href="/products">Browse products</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <a
+              href={quoteWhatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsappIcon />
+              Get a quote on WhatsApp
+            </a>
+          </Button>
+        </div>
       </div>
-      <div className="flex flex-col  justify-center items-center ">
-        <div className="relative w-70 md:w-100 min-h-70 md:min-h-100 ">
+      <div className="flex flex-col items-center gap-3">
+        {/* Reserves a square for the globe so nothing shifts while it loads. */}
+        <div className="relative w-full max-w-[400px] aspect-square">
           <LazyGlobe />
         </div>
-        <p className="text-center text-muted-foreground">
-          Connecting You to Trusted Suppliers Across the Globe
+        <p className="text-sm text-center text-muted-foreground">
+          Connecting you to trusted suppliers across the globe
         </p>
       </div>
     </section>

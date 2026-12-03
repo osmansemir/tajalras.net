@@ -126,15 +126,25 @@ const cachedSearchProducts = unstable_cache(
 
 const cachedProductsByCategory = unstable_cache(
   async (slugCategory: string) => {
-    const category = slugCategory.replace(/\-/g, " ");
+    // Only letters, digits and spaces survive, so the value is safe to put
+    // inside the PostgREST filter string below.
+    const category = slugCategory
+      .replace(/-/g, " ")
+      .replace(/[^\p{L}\p{N} ]/gu, "")
+      .trim();
+    if (!category) return [];
+    // Matches a sub-category (sidebar links) or a top-level category
+    // (homepage category tiles), ignoring case: stored names are not
+    // consistently lowercase (e.g. "Stationary"). ilike acts as a
+    // case-insensitive equals here, since % and _ were stripped above.
     const { data, error } = await getSupabase()
       .from("products")
       .select(PRODUCT_COLUMNS)
-      .eq("subCategory", category);
+      .or(`subCategory.ilike."${category}",category.ilike."${category}"`);
     if (error) throw new Error(error.message);
     return data;
   },
-  ["products-by-category-v3"],
+  ["products-by-category-v5"],
   CACHE_OPTIONS,
 );
 

@@ -1,52 +1,40 @@
-import Link from "next/link";
-import { Button } from "./ui/button";
-import WhatsappIcon from "./whatsapp-icon";
-import { CONTACT, whatsappLink } from "@/lib/site";
+import { Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import WhatsappIcon from "@/components/whatsapp-icon";
+import { quoteMailtoLink, quoteWhatsappLink } from "@/lib/site";
 
 export default function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="w-full flex justify-center flex-col gap-5  border-t px-5 bg-accent mt-5 py-10  "
-    >
-      <div className="w-full mx-auto prose-h2:font-normal prose dark:prose-invert dark:text-foreground">
-        <h2 className="text-lg text-pretty max-md:text-center">CONTACT US</h2>
-        <p>Let’s Build Something Reliable Together</p>
-
-        <p>
-          Whether you’re looking for dependable supply, long-term partnership,
-          or simply want to learn more about how we work, Taj Alras is here to
-          connect. Our team is ready to support your business with trusted
-          products and responsive service—locally and globally.
+    <section id="contact" className="mx-auto w-full max-w-5xl px-5">
+      <div className="rounded-xl border bg-accent/40 px-6 py-10 md:px-10 text-center">
+        <h2 className="font-sans text-2xl md:text-3xl text-balance">
+          Looking for a dependable supplier?
+        </h2>
+        <p className="mt-3 text-muted-foreground">
+          Tell us what you need and we&apos;ll get back to you with prices and
+          availability.
         </p>
-
-        <p>
-          Get in touch with us today and let’s start a conversation built on
-          trust.
-        </p>
-        <p>
-          <strong>Email: </strong>
-          <Link href={`mailto:${CONTACT.email}`} className="underline">
-            {CONTACT.email}
-          </Link>
-        </p>
-        <p>
-          <strong>Whatsapp: </strong> {CONTACT.whatsappDisplay}
-        </p>
-      </div>
-      <div className="flex flex-col sm:flex-row sm:justify-center gap-3">
-        <Button
-          className="bg-green-600 hover:bg-green-500 duration-75 dark:text-white ease-in-out"
-          asChild
-        >
-          <Link href={whatsappLink()}>
-            <WhatsappIcon />
-            Whatsapp
-          </Link>
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href="/contact">More contact options</Link>
-        </Button>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Button
+            asChild
+            className="bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
+          >
+            <a
+              href={quoteWhatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsappIcon />
+              Chat on WhatsApp
+            </a>
+          </Button>
+          <Button asChild variant="outline">
+            <a href={quoteMailtoLink()}>
+              <Mail />
+              Email us
+            </a>
+          </Button>
+        </div>
       </div>
     </section>
   );

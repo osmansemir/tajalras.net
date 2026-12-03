@@ -1,46 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const STORY_IMAGE = {
+  src: "/images/story-handshake.webp",
+  alt: "Two businessmen shaking hands across an office desk, with a stocked warehouse visible through the glass behind them",
+};
+
 export default function Story() {
   return (
-    <section className="w-full sm:w-8/10 md:w-full min-h-100 px-5 grid grid-cols-1 md:grid-cols-2 gap-10 mt-10 ">
-      <div className=" md:flex items-center hidden">
-        <div className="relative  w-full h-full">
-          <Image
-            alt="Two business partners shaking hands"
-            src="/images/story-handshake.webp"
-            fill
-            className="z-0 object-cover"
-            sizes="50vw"
-            loading="lazy"
-          />
-        </div>
+    <section className="mx-auto w-full max-w-5xl px-5 grid gap-8 md:grid-cols-2 md:items-center">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border">
+        <Image
+          src={STORY_IMAGE.src}
+          alt={STORY_IMAGE.alt}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 90vw, 512px"
+          loading="lazy"
+        />
       </div>
-      <div className="space-y-5">
-        <h3 className="font text-lg max-md:text-center">OUR STORY</h3>
-        <h2 className="font-sans text-4xl md:text-5xl lg:text-7xl text-pretty">
-          A Legacy of Reliable Supply
+      <div>
+        <p className="text-sm text-primary">
+          Our story
+        </p>
+        <h2 className="mt-2 font-sans text-2xl md:text-3xl">
+          A legacy of reliable supply
         </h2>
-        <div className="md:hidden">
-          <div className="relative aspect-3/2 w-full ">
-            <Image
-              alt="Two business partners shaking hands"
-              src="/images/story-handshake.webp"
-              fill
-              className="z-0 object-cover"
-              sizes="100vw"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <p className="">
+        <p className="mt-4 text-muted-foreground">
           Since 2003, Taj Alras has earned the trust of its customers through a
           strong global supplier network and consistently reliable service. We
           pay attention to every detail and stand by our partners—quality you
           can rely on, trust you can count on.
         </p>
-        <Link href="/about" className="hover:underline">
-          Read More
+        <Link
+          href="/about"
+          className="mt-4 inline-block text-primary hover:underline"
+        >
+          Read our story →
         </Link>
       </div>
     </section>

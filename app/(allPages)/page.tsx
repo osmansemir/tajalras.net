@@ -1,25 +1,39 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import CategorySection from "@/components/category-section";
 import ContactSection from "@/components/contact-section";
 import FeaturedSection from "@/components/featured-section";
-import HeroSection from "@/components/hero-section";
+import HeroSection, { HERO_TEXT } from "@/components/hero-section";
 import ProductSkeleton from "@/components/skeletons/products-skeleton";
 import Story from "@/components/story-section";
-import { Suspense } from "react";
+import TrustStrip from "@/components/trust-strip";
+
+export const metadata: Metadata = {
+  // absolute: skip the "%s | Taj Alras" template from the root layout.
+  title: {
+    absolute:
+      "Taj Alras Goods Wholesalers | Wholesale supply in Dubai since 2003",
+  },
+  description: HERO_TEXT,
+};
 
 export default function Home() {
   return (
-    <main
-      role="main"
-      className="flex flex-col items-center justify-start pt-10 gap-4 flex-1"
-    >
+    <main role="main" className="flex-1 pt-10 pb-16 space-y-14">
       <HeroSection />
-      <Suspense fallback={<ProductSkeleton numberOfItems={4} />}>
+      <TrustStrip />
+      <CategorySection />
+      <Suspense
+        fallback={
+          <div className="mx-auto w-full max-w-5xl">
+            <ProductSkeleton numberOfItems={4} />
+          </div>
+        }
+      >
         <FeaturedSection />
       </Suspense>
       <Story />
       <ContactSection />
-      <p className="text-center text-muted-foreground px-5 py-10">
-        Trusted partners. Global reach. Reliable supply.
-      </p>
     </main>
   );
 }
