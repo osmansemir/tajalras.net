@@ -1,5 +1,11 @@
 import { unstable_cache } from "next/cache";
-import { CategoryMap, RawCategory } from "@/types";
+import {
+  Brand,
+  CategoryMap,
+  PerfumeGender,
+  ProductWithPerfume,
+  RawCategory,
+} from "@/types";
 import { getSupabase } from "@/lib/supabase/public";
 
 const PAGE_LIMIT = 10;
@@ -12,6 +18,78 @@ const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
 // Only the columns the UI renders; avoids sending the `tsv` search vector etc.
 const PRODUCT_COLUMNS =
   "id, name, desc, short_desc, img, category, subCategory";
+
+// Product columns plus the perfume tables, embedded as left joins: a product
+// without perfume_details still comes back. perfume_inspirations rows are only
+// returned when is_public (RLS), so it is usually null.
+const PERFUME_COLUMNS = `${PRODUCT_COLUMNS}, brand_id,
+  perfume_details(code, gender, concentration, scent_family, top_notes, heart_notes, base_notes, box_color, accent_color),
+  product_variants(size_ml, is_default),
+  perfume_inspirations(original_brand, original_name)`;
+
+const BRAND_COLUMNS = "id, slug, name, tagline, description, logo_url";
+
+type PerfumeRow = {
+  id: number;
+  name: string;
+  desc: string;
+  short_desc: string | null;
+  img: string;
+  category: string;
+  subCategory: string;
+  brand_id: number | null;
+  perfume_details: {
+    code: string | null;
+    gender: PerfumeGender;
+    concentration: string;
+    scent_family: string | null;
+    top_notes: string[];
+    heart_notes: string[];
+    base_notes: string[];
+    box_color: string | null;
+    accent_color: string | null;
+  } | null;
+  product_variants: { size_ml: number; is_default: boolean }[];
+  perfume_inspirations: { original_brand: string; original_name: string } | null;
+};
+
+function toProductWithPerfume(row: PerfumeRow): ProductWithPerfume {
+  const {
+    perfume_details: d,
+    product_variants: variants,
+    perfume_inspirations: insp,
+    ...product
+  } = row;
+  const variant = variants?.find((v) => v.is_default) ?? variants?.[0];
+  return {
+    ...product,
+    perfume: d
+      ? {
+          code: d.code,
+          gender: d.gender,
+          concentration: d.concentration,
+          scentFamily: d.scent_family,
+          topNotes: d.top_notes ?? [],
+          heartNotes: d.heart_notes ?? [],
+          baseNotes: d.base_notes ?? [],
+          boxColor: d.box_color,
+          accentColor: d.accent_color,
+          sizeMl: variant?.size_ml ?? null,
+          inspiration: insp
+            ? { brand: insp.original_brand, name: insp.original_name }
+            : null,
+        }
+      : null,
+  };
+}
+
+// "7.02" before "7.10"; products without a code go last.
+const byCode = (a: ProductWithPerfume, b: ProductWithPerfume) =>
+  (a.perfume?.code ?? "\uffff").localeCompare(
+    b.perfume?.code ?? "\uffff",
+    undefined,
+    { numeric: true },
+  );
 
 // The cached functions below THROW on failure, because unstable_cache does not
 // store thrown errors — so a failed query is retried on the next request
@@ -148,17 +226,59 @@ const cachedProductsByCategory = unstable_cache(
   CACHE_OPTIONS,
 );
 
-const cachedProductById = unstable_cache(
+const cachedProductWithPerfume = unstable_cache(
   async (id: number) => {
     const { data, error } = await getSupabase()
       .from("products")
-      .select(PRODUCT_COLUMNS)
+      .select(PERFUME_COLUMNS)
       .eq("id", id)
+      .maybeSingle()
+      .overrideTypes<PerfumeRow, { merge: false }>();
+    if (error) throw new Error(error.message);
+    return data ? toProductWithPerfume(data) : null;
+  },
+  ["product-with-perfume-v1"],
+  CACHE_OPTIONS,
+);
+
+const cachedBrands = unstable_cache(
+  async () => {
+    const { data, error } = await getSupabase()
+      .from("brands")
+      .select(BRAND_COLUMNS)
+      .order("name");
+    if (error) throw new Error(error.message);
+    return data as Brand[];
+  },
+  ["brands-v1"],
+  CACHE_OPTIONS,
+);
+
+const cachedBrandBySlug = unstable_cache(
+  async (slug: string) => {
+    const { data, error } = await getSupabase()
+      .from("brands")
+      .select(BRAND_COLUMNS)
+      .eq("slug", slug)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    return data;
+    return data as Brand | null;
   },
-  ["product-by-id-v3"],
+  ["brand-by-slug-v1"],
+  CACHE_OPTIONS,
+);
+
+const cachedBrandProducts = unstable_cache(
+  async (brandId: number) => {
+    const { data, error } = await getSupabase()
+      .from("products")
+      .select(PERFUME_COLUMNS)
+      .eq("brand_id", brandId)
+      .overrideTypes<PerfumeRow[], { merge: false }>();
+    if (error) throw new Error(error.message);
+    return (data ?? []).map(toProductWithPerfume).sort(byCode);
+  },
+  ["brand-products-v1"],
   CACHE_OPTIONS,
 );
 
@@ -196,6 +316,28 @@ export function getProductsbyCategory(slugCategory: string) {
   );
 }
 
-export function getProductById(id: number) {
-  return orEmpty(cachedProductById(id), null, "Error fetching product");
+// A product plus its perfume details (perfume is null for other products).
+export function getProductWithPerfume(id: number) {
+  return orEmpty(
+    cachedProductWithPerfume(id),
+    null,
+    "Error fetching product",
+  );
+}
+
+export function getBrands() {
+  return orEmpty(cachedBrands(), [], "Error fetching brands");
+}
+
+export function getBrandBySlug(slug: string) {
+  return orEmpty(cachedBrandBySlug(slug), null, "Error fetching brand");
+}
+
+// Products of a brand with perfume details, ordered by code.
+export function getBrandProducts(brandId: number) {
+  return orEmpty(
+    cachedBrandProducts(brandId),
+    [],
+    "Error fetching brand products",
+  );
 }

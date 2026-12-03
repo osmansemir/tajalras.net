@@ -12,36 +12,198 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "13.0.5"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
+      brands: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: number
+          is_own_brand: boolean
+          logo_url: string | null
+          name: string
+          slug: string
+          tagline: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: number
+          is_own_brand?: boolean
+          logo_url?: string | null
+          name: string
+          slug: string
+          tagline?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: number
+          is_own_brand?: boolean
+          logo_url?: string | null
+          name?: string
+          slug?: string
+          tagline?: string | null
+        }
+        Relationships: []
+      }
+      collections: {
+        Row: {
+          brand_id: number
+          created_at: string
+          id: number
+          kind: string | null
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          brand_id: number
+          created_at?: string
+          id?: number
+          kind?: string | null
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          brand_id?: number
+          created_at?: string
+          id?: number
+          kind?: string | null
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collections_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      perfume_details: {
+        Row: {
+          accent_color: string | null
+          base_notes: string[]
+          box_color: string | null
+          code: string | null
+          concentration: string
+          gender: Database["public"]["Enums"]["perfume_gender"]
+          heart_notes: string[]
+          product_id: number
+          scent_family: string | null
+          top_notes: string[]
+        }
+        Insert: {
+          accent_color?: string | null
+          base_notes?: string[]
+          box_color?: string | null
+          code?: string | null
+          concentration?: string
+          gender: Database["public"]["Enums"]["perfume_gender"]
+          heart_notes?: string[]
+          product_id: number
+          scent_family?: string | null
+          top_notes?: string[]
+        }
+        Update: {
+          accent_color?: string | null
+          base_notes?: string[]
+          box_color?: string | null
+          code?: string | null
+          concentration?: string
+          gender?: Database["public"]["Enums"]["perfume_gender"]
+          heart_notes?: string[]
+          product_id?: number
+          scent_family?: string | null
+          top_notes?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "perfume_details_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      perfume_inspirations: {
+        Row: {
+          is_public: boolean
+          original_brand: string
+          original_concentration: string | null
+          original_name: string
+          product_id: number
+        }
+        Insert: {
+          is_public?: boolean
+          original_brand: string
+          original_concentration?: string | null
+          original_name: string
+          product_id: number
+        }
+        Update: {
+          is_public?: boolean
+          original_brand?: string
+          original_concentration?: string | null
+          original_name?: string
+          product_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "perfume_inspirations_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          barcode: string | null
+          id: number
+          is_default: boolean
+          product_id: number
+          size_ml: number
+          sku: string | null
+        }
+        Insert: {
+          barcode?: string | null
+          id?: number
+          is_default?: boolean
+          product_id: number
+          size_ml: number
+          sku?: string | null
+        }
+        Update: {
+          barcode?: string | null
+          id?: number
+          is_default?: boolean
+          product_id?: number
+          size_ml?: number
+          sku?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
+          brand_id: number | null
           category: string
+          collection_id: number | null
           created_at: string
           desc: string
           featured: boolean | null
@@ -52,9 +214,10 @@ export type Database = {
           subCategory: string
           tsv: unknown
         }
-        ComputedFields: never
         Insert: {
+          brand_id?: number | null
           category: string
+          collection_id?: number | null
           created_at?: string
           desc: string
           featured?: boolean | null
@@ -66,7 +229,9 @@ export type Database = {
           tsv?: unknown
         }
         Update: {
+          brand_id?: number | null
           category?: string
+          collection_id?: number | null
           created_at?: string
           desc?: string
           featured?: boolean | null
@@ -77,7 +242,22 @@ export type Database = {
           subCategory?: string
           tsv?: unknown
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -87,7 +267,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      perfume_gender: "men" | "women" | "unisex"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -213,10 +393,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
-    Enums: {},
+    Enums: {
+      perfume_gender: ["men", "women", "unisex"],
+    },
   },
 } as const

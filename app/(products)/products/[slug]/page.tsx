@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import WhatsappIcon from "@/components/whatsapp-icon";
-import { getProductById, getProducts } from "@/lib/data";
+import { getProductWithPerfume, getProducts } from "@/lib/data";
 import { productInquiryLink } from "@/lib/site";
 import {
   generateSlug,
@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 async function getProductFromSlug(slug: string) {
   const id = Number.parseInt(slug, 10);
   if (!Number.isInteger(id) || id <= 0) return null;
-  return getProductById(id);
+  return getProductWithPerfume(id);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
