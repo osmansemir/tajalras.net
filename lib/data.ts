@@ -17,12 +17,12 @@ const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
 
 // Only the columns the UI renders; avoids sending the `tsv` search vector etc.
 const PRODUCT_COLUMNS =
-  "id, name, desc, short_desc, img, category, subCategory";
+  "id, name, desc, short_desc, img, category, subCategory, brand_id";
 
 // Product columns plus the perfume tables, embedded as left joins: a product
 // without perfume_details still comes back. perfume_inspirations rows are only
 // returned when is_public (RLS), so it is usually null.
-const PERFUME_COLUMNS = `${PRODUCT_COLUMNS}, brand_id,
+const PERFUME_COLUMNS = `${PRODUCT_COLUMNS},
   perfume_details(code, gender, concentration, scent_family, top_notes, heart_notes, base_notes, box_color, accent_color),
   product_variants(size_ml, is_default),
   perfume_inspirations(original_brand, original_name)`;

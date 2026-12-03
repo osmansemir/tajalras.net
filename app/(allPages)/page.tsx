@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import BrandSection from "@/components/brands/brand-section";
 import CategorySection from "@/components/category-section";
 import ContactSection from "@/components/contact-section";
 import FeaturedSection from "@/components/featured-section";
@@ -31,6 +32,9 @@ export default function Home() {
         }
       >
         <FeaturedSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <BrandSection />
       </Suspense>
       <Story />
       <ContactSection />

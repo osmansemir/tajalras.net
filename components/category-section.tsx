@@ -5,6 +5,7 @@ import {
   type LucideIcon,
   Package,
   PenLine,
+  Sparkles,
   SprayCan,
 } from "lucide-react";
 import { getCategories } from "@/lib/data";
@@ -16,6 +17,7 @@ const ICONS: [RegExp, LucideIcon][] = [
   [/detergent|soap|clean/i, SprayCan],
   [/construction|metal|steel/i, HardHat],
   [/station|pen|paper/i, PenLine],
+  [/fragrance|perfume|parfum/i, Sparkles],
 ];
 
 function iconFor(category: string) {

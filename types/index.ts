@@ -6,6 +6,8 @@ export type Product = {
   img: string;
   category: string;
   subCategory: string;
+  // Set for products of a brand (e.g. Ségôr perfumes).
+  brand_id?: number | null;
 };
 
 export type Category = {
@@ -48,6 +50,5 @@ export type PerfumeInfo = {
 };
 
 export type ProductWithPerfume = Product & {
-  brand_id: number | null;
   perfume: PerfumeInfo | null;
 };

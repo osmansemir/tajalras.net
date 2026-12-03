@@ -3,8 +3,14 @@ import Link from "next/link";
 import WhatsappIcon from "@/components/whatsapp-icon";
 import { Button } from "@/components/ui/button";
 import { productInquiryLink } from "@/lib/site";
-import { cn, productHref, shortDescription, titleCase } from "@/lib/utils";
-import { Product } from "@/types";
+import {
+  cn,
+  perfumeLabel,
+  productHref,
+  shortDescription,
+  titleCase,
+} from "@/lib/utils";
+import { PerfumeInfo, Product } from "@/types";
 
 // Matches the products listing grid (1 to 6 columns depending on width).
 const DEFAULT_SIZES =
@@ -12,13 +18,25 @@ const DEFAULT_SIZES =
 
 export default function ProductCard({
   product,
+  perfume = null,
   sizes = DEFAULT_SIZES,
+  preload = false,
+  portrait = false,
 }: {
   product: Product;
+  // Perfume details: adds the code badge, size line and top notes.
+  perfume?: PerfumeInfo | null;
   sizes?: string;
+  // For images in the first visible row.
+  preload?: boolean;
+  // 4:5 image frame, for grids that only hold perfume box photos.
+  portrait?: boolean;
 }) {
   const name = titleCase(product.name);
   const label = titleCase(product.subCategory || product.category);
+  // Brand products (Ségôr boxes) are real photos, not cut-out pack shots:
+  // they fill the frame instead of sitting on the off-white panel.
+  const isPhoto = Boolean(perfume || product.brand_id);
 
   return (
     // The title link is stretched over the whole card (after:inset-0), so the
@@ -31,21 +49,57 @@ export default function ProductCard({
         "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary has-[a:focus-visible]:ring-offset-2",
       )}
     >
-      {/* Warm off-white panel in both themes. The photos have white
-          backgrounds; mix-blend-multiply blends that white into the panel.
-          object-contain never crops the pack. */}
-      <div className="relative m-2 aspect-[4/3] rounded-md bg-[#f3ede4] dark:bg-[#efe8de]">
-        <div className="absolute inset-4">
+      {perfume?.accentColor && (
+        // Thin strip in the colour of the box's label.
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 z-10 h-1"
+          style={{ backgroundColor: perfume.accentColor }}
+        />
+      )}
+      {isPhoto ? (
+        <div
+          className={cn(
+            "relative m-2 overflow-hidden rounded-md bg-muted",
+            portrait ? "aspect-[4/5]" : "aspect-[4/3]",
+          )}
+        >
           <Image
             alt={name}
             src={product.img}
             fill
-            className="object-contain mix-blend-multiply"
+            className="object-cover"
             sizes={sizes}
-            loading="lazy"
+            preload={preload}
+            loading={preload ? undefined : "lazy"}
           />
+          {perfume?.code && (
+            <span
+              className="absolute left-2 top-2 rounded-sm border-l-4 bg-card/95 px-2 py-0.5 font-sans text-sm font-bold text-card-foreground shadow-sm"
+              style={{ borderLeftColor: perfume.accentColor ?? undefined }}
+            >
+              {perfume.code}
+            </span>
+          )}
         </div>
-      </div>
+      ) : (
+        // Warm off-white panel in both themes. The pack shots have white
+        // backgrounds; mix-blend-multiply blends that white into the panel.
+        // object-contain never crops the pack.
+        <div className="relative m-2 aspect-[4/3] rounded-md bg-[#f3ede4] dark:bg-[#efe8de]">
+          <div className="absolute inset-4">
+            <Image
+              alt={name}
+              src={product.img}
+              fill
+              className="object-contain mix-blend-multiply"
+              sizes={sizes}
+              preload={preload}
+              loading={preload ? undefined : "lazy"}
+            />
+          </div>
+        </div>
+      )}
       <div className="flex flex-1 flex-col gap-1 px-4 pb-4 pt-2">
         {label && <p className="text-xs text-primary">{label}</p>}
         <h3 className="font-sans text-lg font-bold leading-snug line-clamp-2">
@@ -56,11 +110,30 @@ export default function ProductCard({
             {name}
           </Link>
         </h3>
-        <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
-          {shortDescription(product)}
-        </p>
+        {perfume ? (
+          <>
+            <p className="text-xs text-muted-foreground">
+              {perfumeLabel(perfume)}
+            </p>
+            {perfume.topNotes.length > 0 && (
+              <p className="text-sm line-clamp-1">
+                <span className="text-muted-foreground">Top: </span>
+                {perfume.topNotes.join(", ")}
+              </p>
+            )}
+            <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
+              {shortDescription(product)}
+            </p>
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
+            {shortDescription(product)}
+          </p>
+        )}
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
-          <span className="text-sm text-primary whitespace-nowrap">View details →</span>
+          <span className="text-sm text-primary whitespace-nowrap">
+            View details →
+          </span>
           <Button
             size="sm"
             className="relative z-10 bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"

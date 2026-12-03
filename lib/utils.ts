@@ -62,3 +62,12 @@ export const shortDescription = (product: {
     ? `${firstSentence.slice(0, 87).trimEnd()}...`
     : firstSentence;
 };
+
+// "Eau de Parfum · 50 ml"
+export const perfumeLabel = (perfume: {
+  concentration: string;
+  sizeMl: number | null;
+}) =>
+  [perfume.concentration, perfume.sizeMl ? `${perfume.sizeMl} ml` : null]
+    .filter(Boolean)
+    .join(" · ");

@@ -7,6 +7,7 @@ import {
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import { AnimatedThemeToggler } from "./animated-theme-toggle";
+import { OWN_BRAND_SLUG, brandHref } from "@/lib/site";
 
 export default function MobileDropdown() {
   return (
@@ -22,6 +23,9 @@ export default function MobileDropdown() {
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Link href="/products">Products</Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Link href={brandHref({ slug: OWN_BRAND_SLUG })}>Ségôr</Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Link href="/about">About</Link>
