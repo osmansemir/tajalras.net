@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : product.desc;
 
   return {
-    title: `${titleCase(product.name)} | Taj Alras`,
+    title: titleCase(product.name),
     description,
     alternates: { canonical: productHref(product) },
     openGraph: {

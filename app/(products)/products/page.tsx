@@ -1,11 +1,30 @@
 import ProductList from "@/components/products/products-list";
 import ProductSkeleton from "@/components/skeletons/products-skeleton";
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { titleCase } from "@/lib/utils";
+
+type SearchParams = Promise<{ category?: string; search?: string }>;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const { category, search } = await searchParams;
+  if (search?.trim()) return { title: `Search: ${search.trim()}` };
+  if (category) return { title: titleCase(category.replace(/-/g, " ")) };
+  return {
+    title: "Products",
+    description:
+      "Browse the full range of wholesale products supplied by Taj Alras.",
+  };
+}
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; search: string }>;
+  searchParams: SearchParams;
 }) {
   const params = await searchParams;
   const category = params?.category || "";

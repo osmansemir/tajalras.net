@@ -5,7 +5,10 @@ import { fraunces, poppins } from "@/app/fonts";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "Taj Alras Goods Wholesalers | Crowning Your Business with Quality",
+  title: {
+    default: "Taj Alras Goods Wholesalers | Crowning Your Business with Quality",
+    template: "%s | Taj Alras",
+  },
   description:
     "Taj Alras is a trusted wholesale supplier providing reliable, high-quality goods sourced from global partners since 2003.",
   keywords: [
@@ -30,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
         className={`${poppins.variable} ${fraunces.variable} antialiased font-serif`}
       >

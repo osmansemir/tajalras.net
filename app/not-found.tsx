@@ -10,6 +10,8 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex justify-center items-center h-screen text-2xl">
+      {/* React hoists this into <head>; not-found pages can't export metadata. */}
+      <title>Page Not Found | Taj Alras</title>
       <Empty>
         <EmptyHeader>
           <EmptyTitle className="text-4xl font-serif">

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Since 2003, Taj Alras (formerly Fly General Trading) has supplied businesses with reliable, high-quality goods from trusted global partners.",
+};
 
 export default function About() {
   return (

@@ -99,19 +99,28 @@ const cachedCategories = unstable_cache(
   CACHE_OPTIONS,
 );
 
+// Turns what the visitor typed into a tsquery: only letters and digits are
+// kept (so quotes, &, | etc. cannot break the query syntax), and every word
+// is a prefix match, so "palm" finds "Palmolive". Returns "" if nothing usable.
+function toPrefixQuery(searchString: string) {
+  const words = searchString.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return words.map((word) => `${word}:*`).join(" & ");
+}
+
 // unstable_cache includes the function arguments in the cache key, so each
 // search string / category gets its own cache entry.
 const cachedSearchProducts = unstable_cache(
   async (searchString: string) => {
-    const sanitizedQuery = searchString.trim().split(/\s+/).join(" & ");
+    const query = toPrefixQuery(searchString);
+    if (!query) return [];
     const { data, error } = await getSupabase()
       .from("products")
       .select(PRODUCT_COLUMNS)
-      .textSearch("tsv", sanitizedQuery);
+      .textSearch("tsv", query, { config: "english" });
     if (error) throw new Error(error.message);
     return data;
   },
-  ["search-products-v2"],
+  ["search-products-v3"],
   CACHE_OPTIONS,
 );
 

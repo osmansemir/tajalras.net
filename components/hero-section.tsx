@@ -7,7 +7,7 @@ export default function HeroSection() {
     { text: "Your" },
     { text: "Business" },
     { text: "with" },
-    { text: "Quality?" },
+    { text: "Quality" },
   ];
   return (
     <section className="w-full px-10 lg:px-0 pb-20 lg:w-4/5 grid sm:grid-cols-2 ">
