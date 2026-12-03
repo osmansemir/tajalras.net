@@ -21,8 +21,11 @@ export const CONTACT = {
   whatsappDisplay: "+971 58 642 5868",
   address: "[Street address, Area], Dubai, UAE", // TODO: real address
   hours: "[Mon–Sat, 9:00–18:00]", // TODO: real opening hours
-  mapEmbedUrl: "", // TODO: Google Maps embed URL (the iframe's src)
-  mapsUrl: "", // TODO: Google Maps share link, used for "Get directions"
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1173.607328455186!2d55.3049490616334!3d25.2677633191771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sae!4v1796291531643!5m2!1sen!2sae",
+  // Directions to the same point as the embed above.
+  mapsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=25.2677633,55.3049491",
 };
 
 // WhatsApp chat pre-filled with a quote request.
