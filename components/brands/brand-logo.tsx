@@ -17,10 +17,11 @@ export default function BrandLogo({
   preload?: boolean;
   sizes?: string;
 }) {
+  // A <span> (display:block) so the logo can sit inside an <h1>.
   return (
-    <div
+    <span
       className={cn(
-        "relative aspect-[5/2] w-full overflow-hidden rounded-lg bg-[#f4efe8]",
+        "relative block aspect-[5/2] w-full overflow-hidden rounded-lg bg-[#f4efe8]",
         className,
       )}
     >
@@ -38,6 +39,6 @@ export default function BrandLogo({
           {brand.name}
         </span>
       )}
-    </div>
+    </span>
   );
 }
