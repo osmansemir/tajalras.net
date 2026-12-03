@@ -19,10 +19,9 @@ export const metadata: Metadata = {
   description: INTRO,
 };
 
-// Replace with our own photo when available.
 const HERO_IMAGE = {
-  src: "https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg",
-  alt: "Open-plan office with wooden desks and computers, one person working in the background",
+  src: "/images/about-warehouse.webp",
+  alt: "Wholesale warehouse with stocked pallet racks, a forklift and bundles of steel rebar",
 };
 
 const TODO = "[TODO]";

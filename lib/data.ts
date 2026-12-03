@@ -34,7 +34,7 @@ const cachedAllProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["all-products-v2"],
+  ["all-products-v3"],
   CACHE_OPTIONS,
 );
 
@@ -47,7 +47,7 @@ const cachedFeaturedProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["featured-products-v2"],
+  ["featured-products-v3"],
   CACHE_OPTIONS,
 );
 
@@ -120,7 +120,7 @@ const cachedSearchProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["search-products-v3"],
+  ["search-products-v4"],
   CACHE_OPTIONS,
 );
 
@@ -134,7 +134,7 @@ const cachedProductsByCategory = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["products-by-category-v2"],
+  ["products-by-category-v3"],
   CACHE_OPTIONS,
 );
 
@@ -148,7 +148,7 @@ const cachedProductById = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["product-by-id-v2"],
+  ["product-by-id-v3"],
   CACHE_OPTIONS,
 );
 

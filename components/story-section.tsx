@@ -7,8 +7,8 @@ export default function Story() {
       <div className=" md:flex items-center hidden">
         <div className="relative  w-full h-full">
           <Image
-            alt="Two men shaking hands"
-            src="https://images.pexels.com/photos/33175650/pexels-photo-33175650.jpeg"
+            alt="Two business partners shaking hands"
+            src="/images/story-handshake.webp"
             fill
             className="z-0 object-cover"
             sizes="50vw"
@@ -24,8 +24,8 @@ export default function Story() {
         <div className="md:hidden">
           <div className="relative aspect-3/2 w-full ">
             <Image
-              alt="Two men shaking hands"
-              src="https://images.pexels.com/photos/33175650/pexels-photo-33175650.jpeg"
+              alt="Two business partners shaking hands"
+              src="/images/story-handshake.webp"
               fill
               className="z-0 object-cover"
               sizes="100vw"

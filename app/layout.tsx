@@ -3,8 +3,11 @@ import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { fraunces, poppins } from "@/app/fonts";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  // Resolves relative URLs in metadata (canonical links, OpenGraph images).
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Taj Alras Goods Wholesalers | Crowning Your Business with Quality",
     template: "%s | Taj Alras",

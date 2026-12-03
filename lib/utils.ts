@@ -20,7 +20,11 @@ export const generateRandomWidth = () => {
 };
 
 // Ask Cloudinary for a resized, auto-format (WebP/AVIF) and auto-quality
-// version of an image. Non-Cloudinary URLs are returned unchanged.
+// version of an image. Non-Cloudinary URLs (such as local /images/... paths)
+// are returned unchanged.
+// TRANSITION: product images are moving to local files in /public. Once the
+// migration supabase/migrations/20261203000000_products_local_images.sql is
+// applied, no Cloudinary URLs remain and this helper can be removed.
 export const cloudinaryUrl = (src: string, width: number) => {
   if (!src.includes("res.cloudinary.com") || !src.includes("/image/upload/")) {
     return src;
