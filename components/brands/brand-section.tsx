@@ -19,15 +19,16 @@ export default async function BrandSection() {
   const products = (await getBrandProducts(brand.id)).slice(0, 3);
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-5">
+    // Full-width band so the house brand stands apart from the sections around it.
+    <section className="w-full border-y border-border bg-card/60 py-12">
       <div
         className={
           products.length > 0
-            ? "grid gap-8 md:grid-cols-[2fr_3fr] md:items-center"
-            : "max-w-xl"
+            ? "mx-auto grid w-full max-w-5xl gap-8 px-5 md:grid-cols-[2fr_3fr] md:items-center"
+            : "mx-auto w-full max-w-5xl px-5"
         }
       >
-        <div>
+        <div className={products.length > 0 ? undefined : "max-w-xl"}>
           <p className="text-sm uppercase tracking-wider text-primary">
             Our brand
           </p>

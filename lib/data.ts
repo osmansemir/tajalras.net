@@ -116,16 +116,40 @@ const cachedAllProducts = unstable_cache(
   CACHE_OPTIONS,
 );
 
+// Home page teaser: always FEATURED_COUNT products. Rows flagged `featured`
+// come first; the remaining slots are filled with random non-brand products
+// (brand items have their own section). The pick is cached with the rest of
+// the data, so it changes when the cache refreshes, not on every visit.
+const FEATURED_COUNT = 4;
+
 const cachedFeaturedProducts = unstable_cache(
   async () => {
-    const { data, error } = await getSupabase()
+    const supabase = getSupabase();
+    const { data: flagged, error } = await supabase
       .from("products")
       .select(PRODUCT_COLUMNS)
-      .eq("featured", true);
+      .eq("featured", true)
+      .limit(FEATURED_COUNT);
     if (error) throw new Error(error.message);
-    return data;
+    if (flagged.length >= FEATURED_COUNT) return flagged;
+
+    const { data: pool, error: poolError } = await supabase
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .eq("featured", false)
+      .is("brand_id", null)
+      .not("img", "is", null)
+      .limit(50);
+    if (poolError) throw new Error(poolError.message);
+
+    // Fisher–Yates shuffle.
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return [...flagged, ...pool.slice(0, FEATURED_COUNT - flagged.length)];
   },
-  ["featured-products-v3"],
+  ["featured-products-v4"],
   CACHE_OPTIONS,
 );
 

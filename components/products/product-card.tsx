@@ -22,6 +22,7 @@ export default function ProductCard({
   sizes = DEFAULT_SIZES,
   preload = false,
   portrait = false,
+  compact = false,
 }: {
   product: Product;
   // Perfume details: adds the code badge, size line and top notes.
@@ -31,6 +32,8 @@ export default function ProductCard({
   preload?: boolean;
   // 4:5 image frame, for grids that only hold perfume box photos.
   portrait?: boolean;
+  // Small teaser tile (home page): square image, label and title only.
+  compact?: boolean;
 }) {
   const name = titleCase(product.name);
   const label = titleCase(product.subCategory || product.category);
@@ -61,7 +64,11 @@ export default function ProductCard({
         <div
           className={cn(
             "relative m-2 overflow-hidden rounded-md bg-muted",
-            portrait ? "aspect-[4/5]" : "aspect-[4/3]",
+            compact
+              ? "aspect-square"
+              : portrait
+                ? "aspect-[4/5]"
+                : "aspect-[4/3]",
           )}
         >
           <Image
@@ -86,8 +93,13 @@ export default function ProductCard({
         // Warm off-white panel in both themes. The pack shots have white
         // backgrounds; mix-blend-multiply blends that white into the panel.
         // object-contain never crops the pack.
-        <div className="relative m-2 aspect-[4/3] rounded-md bg-[#f3ede4] dark:bg-[#efe8de]">
-          <div className="absolute inset-4">
+        <div
+          className={cn(
+            "relative m-2 rounded-md bg-[#f3ede4] dark:bg-[#efe8de]",
+            compact ? "aspect-square" : "aspect-[4/3]",
+          )}
+        >
+          <div className={cn("absolute", compact ? "inset-3" : "inset-4")}>
             <Image
               alt={name}
               src={product.img}
@@ -100,9 +112,19 @@ export default function ProductCard({
           </div>
         </div>
       )}
-      <div className="flex flex-1 flex-col gap-1 px-4 pb-4 pt-2">
+      <div
+        className={cn(
+          "flex flex-1 flex-col gap-1",
+          compact ? "px-3 pb-3 pt-1" : "px-4 pb-4 pt-2",
+        )}
+      >
         {label && <p className="text-xs text-primary">{label}</p>}
-        <h3 className="font-sans text-lg font-bold leading-snug line-clamp-2">
+        <h3
+          className={cn(
+            "font-sans font-bold leading-snug line-clamp-2",
+            compact ? "text-base" : "text-lg",
+          )}
+        >
           <Link
             href={productHref(product)}
             className="outline-none after:absolute after:inset-0"
@@ -110,7 +132,7 @@ export default function ProductCard({
             {name}
           </Link>
         </h3>
-        {perfume ? (
+        {compact ? null : perfume ? (
           <>
             <p className="text-xs text-muted-foreground">
               {perfumeLabel(perfume)}
@@ -130,26 +152,28 @@ export default function ProductCard({
             {shortDescription(product)}
           </p>
         )}
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
-          <span className="text-sm text-primary whitespace-nowrap">
-            View details →
-          </span>
-          <Button
-            size="sm"
-            className="relative z-10 bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
-            asChild
-          >
-            <a
-              href={productInquiryLink(product)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Enquire about ${name} on WhatsApp`}
+        {!compact && (
+          <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
+            <span className="text-sm text-primary whitespace-nowrap">
+              View details →
+            </span>
+            <Button
+              size="sm"
+              className="relative z-10 bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
+              asChild
             >
-              <WhatsappIcon />
-              Enquire
-            </a>
-          </Button>
-        </div>
+              <a
+                href={productInquiryLink(product)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Enquire about ${name} on WhatsApp`}
+              >
+                <WhatsappIcon />
+                Enquire
+              </a>
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -24,6 +24,9 @@ export default function Home() {
       <HeroSection />
       <TrustStrip />
       <CategorySection />
+      <Suspense fallback={null}>
+        <BrandSection />
+      </Suspense>
       <Suspense
         fallback={
           <div className="mx-auto w-full max-w-5xl">
@@ -32,9 +35,6 @@ export default function Home() {
         }
       >
         <FeaturedSection />
-      </Suspense>
-      <Suspense fallback={null}>
-        <BrandSection />
       </Suspense>
       <Story />
       <ContactSection />
