@@ -3,6 +3,9 @@ import {
   Brand,
   CategoryMap,
   PerfumeGender,
+  ProductDetail,
+  ProductModel,
+  ProductSpec,
   ProductWithPerfume,
   RawCategory,
 } from "@/types";
@@ -26,6 +29,14 @@ const PERFUME_COLUMNS = `${PRODUCT_COLUMNS},
   perfume_details(code, gender, concentration, scent_family, top_notes, heart_notes, base_notes, box_color, accent_color),
   product_variants(size_ml, is_default),
   perfume_inspirations(original_brand, original_name)`;
+
+// The product page also loads gallery photos, specs and models. Card lists
+// don't, so they keep the lighter PRODUCT_COLUMNS / PERFUME_COLUMNS.
+const DETAIL_COLUMNS = `${PERFUME_COLUMNS},
+  features,
+  product_images(src, alt, sort_order),
+  product_specs(label, value, sort_order),
+  product_models(code, version, attrs, sort_order)`;
 
 const BRAND_COLUMNS = "id, slug, name, tagline, description, logo_url";
 
@@ -80,6 +91,45 @@ function toProductWithPerfume(row: PerfumeRow): ProductWithPerfume {
             : null,
         }
       : null,
+  };
+}
+
+type Sorted<T> = T & { sort_order: number };
+
+export type DetailRow = PerfumeRow & {
+  features: string[];
+  product_images: Sorted<{ src: string; alt: string | null }>[];
+  product_specs: Sorted<ProductSpec>[];
+  product_models: Sorted<ProductModel>[];
+};
+
+// Lists come back unordered from PostgREST; order them and drop sort_order.
+const bySortOrder = <T,>(rows: Sorted<T>[] | null | undefined): T[] =>
+  [...(rows ?? [])]
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((row) => {
+      const copy: Partial<Sorted<T>> = { ...row };
+      delete copy.sort_order;
+      return copy as T;
+    });
+
+export function toProductDetail(row: DetailRow): ProductDetail {
+  const {
+    features,
+    product_images: images,
+    product_specs: specs,
+    product_models: models,
+    ...perfumeRow
+  } = row;
+  return {
+    ...toProductWithPerfume(perfumeRow),
+    features: features ?? [],
+    images: bySortOrder(images),
+    specs: bySortOrder(specs),
+    models: bySortOrder(models).map((model) => ({
+      ...model,
+      attrs: Array.isArray(model.attrs) ? model.attrs : [],
+    })),
   };
 }
 
@@ -250,18 +300,18 @@ const cachedProductsByCategory = unstable_cache(
   CACHE_OPTIONS,
 );
 
-const cachedProductWithPerfume = unstable_cache(
+const cachedProductDetail = unstable_cache(
   async (id: number) => {
     const { data, error } = await getSupabase()
       .from("products")
-      .select(PERFUME_COLUMNS)
+      .select(DETAIL_COLUMNS)
       .eq("id", id)
       .maybeSingle()
-      .overrideTypes<PerfumeRow, { merge: false }>();
+      .overrideTypes<DetailRow, { merge: false }>();
     if (error) throw new Error(error.message);
-    return data ? toProductWithPerfume(data) : null;
+    return data ? toProductDetail(data) : null;
   },
-  ["product-with-perfume-v1"],
+  ["product-detail-v1"],
   CACHE_OPTIONS,
 );
 
@@ -340,10 +390,11 @@ export function getProductsbyCategory(slugCategory: string) {
   );
 }
 
-// A product plus its perfume details (perfume is null for other products).
-export function getProductWithPerfume(id: number) {
+// Everything the product page shows: perfume details (null for other
+// products), feature bullets, gallery photos, specs and models.
+export function getProductDetail(id: number) {
   return orEmpty(
-    cachedProductWithPerfume(id),
+    cachedProductDetail(id),
     null,
     "Error fetching product",
   );
