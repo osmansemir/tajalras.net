@@ -19,6 +19,16 @@ const PAGE_LIMIT = 10;
 const REVALIDATE_SECONDS = 3600;
 const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
 
+// Every cache key starts with the database host. Vercel's data cache is
+// shared between production and preview deployments, so without it a
+// preview pointed at another database reads production's cached results,
+// and switching databases serves the old one's data until the cache
+// expires. With it, a new database starts with its own cache.
+const DB_CACHE_KEY = `db:${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "none")
+  .replace(/^https?:\/\//, "")
+  .replace(/\/.*$/, "")}`;
+const cacheKey = (name: string) => [DB_CACHE_KEY, name];
+
 // Only the columns the UI renders; avoids sending the `tsv` search vector etc.
 const PRODUCT_COLUMNS =
   "id, name, desc, short_desc, img, category, subCategory, brand_id";
@@ -164,7 +174,7 @@ const cachedAllProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["all-products-v3"],
+  cacheKey("all-products-v3"),
   CACHE_OPTIONS,
 );
 
@@ -201,7 +211,7 @@ const cachedFeaturedProducts = unstable_cache(
     }
     return [...flagged, ...pool.slice(0, FEATURED_COUNT - flagged.length)];
   },
-  ["featured-products-v4"],
+  cacheKey("featured-products-v4"),
   CACHE_OPTIONS,
 );
 
@@ -213,7 +223,7 @@ const cachedPageCount = unstable_cache(
     if (error) throw new Error(error.message);
     return count ? Math.ceil(count / PAGE_LIMIT) : 0;
   },
-  ["page-count"],
+  cacheKey("page-count"),
   CACHE_OPTIONS,
 );
 
@@ -249,7 +259,7 @@ const cachedCategories = unstable_cache(
     );
     return Object.values(categoryMap);
   },
-  ["categories-v2"],
+  cacheKey("categories-v2"),
   CACHE_OPTIONS,
 );
 
@@ -288,7 +298,7 @@ const cachedSearchProducts = unstable_cache(
     if (!query) return [];
     return searchTsv(query, "english");
   },
-  ["search-products-v5"],
+  cacheKey("search-products-v5"),
   CACHE_OPTIONS,
 );
 
@@ -312,7 +322,7 @@ const cachedProductsByCategory = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["products-by-category-v5"],
+  cacheKey("products-by-category-v5"),
   CACHE_OPTIONS,
 );
 
@@ -341,7 +351,7 @@ const cachedProductDetail = unstable_cache(
     }
     return toProductDetail({ ...data, ...(extras ?? {}) } as DetailRow);
   },
-  ["product-detail-v2"],
+  cacheKey("product-detail-v2"),
   CACHE_OPTIONS,
 );
 
@@ -354,7 +364,7 @@ const cachedBrands = unstable_cache(
     if (error) throw new Error(error.message);
     return data as Brand[];
   },
-  ["brands-v1"],
+  cacheKey("brands-v1"),
   CACHE_OPTIONS,
 );
 
@@ -368,7 +378,7 @@ const cachedBrandBySlug = unstable_cache(
     if (error) throw new Error(error.message);
     return data as Brand | null;
   },
-  ["brand-by-slug-v1"],
+  cacheKey("brand-by-slug-v1"),
   CACHE_OPTIONS,
 );
 
@@ -382,7 +392,7 @@ const cachedBrandProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return (data ?? []).map(toProductWithPerfume).sort(byCode);
   },
-  ["brand-products-v1"],
+  cacheKey("brand-products-v1"),
   CACHE_OPTIONS,
 );
 
