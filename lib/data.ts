@@ -33,8 +33,9 @@ const PERFUME_COLUMNS = `${PRODUCT_COLUMNS},
 
 // The product page also loads gallery photos, specs and models. Card lists
 // don't, so they keep the lighter PRODUCT_COLUMNS / PERFUME_COLUMNS.
-const DETAIL_COLUMNS = `${PERFUME_COLUMNS},
-  features,
+// Fetched in a separate query so a database without these tables (the old
+// taj-alras-db, before the switch) still serves the product itself.
+const DETAIL_EXTRA_COLUMNS = `features,
   product_images(src, alt, sort_order),
   product_specs(label, value, sort_order),
   product_models(code, version, attrs, sort_order)`;
@@ -317,16 +318,30 @@ const cachedProductsByCategory = unstable_cache(
 
 const cachedProductDetail = unstable_cache(
   async (id: number) => {
-    const { data, error } = await getSupabase()
+    const supabase = getSupabase();
+    const { data, error } = await supabase
       .from("products")
-      .select(DETAIL_COLUMNS)
+      .select(PERFUME_COLUMNS)
       .eq("id", id)
       .maybeSingle()
-      .overrideTypes<DetailRow, { merge: false }>();
+      .overrideTypes<PerfumeRow, { merge: false }>();
     if (error) throw new Error(error.message);
-    return data ? toProductDetail(data) : null;
+    if (!data) return null;
+
+    // Missing extras (or a failed query) only cost the gallery and tables;
+    // the product page still renders with its main image and description.
+    const { data: extras, error: extrasError } = await supabase
+      .from("products")
+      .select(DETAIL_EXTRA_COLUMNS)
+      .eq("id", id)
+      .maybeSingle()
+      .overrideTypes<Omit<DetailRow, keyof PerfumeRow>, { merge: false }>();
+    if (extrasError) {
+      console.log("Error fetching product details", extrasError.message);
+    }
+    return toProductDetail({ ...data, ...(extras ?? {}) } as DetailRow);
   },
-  ["product-detail-v1"],
+  ["product-detail-v2"],
   CACHE_OPTIONS,
 );
 
