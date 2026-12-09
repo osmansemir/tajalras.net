@@ -9,8 +9,10 @@
 // code, the caller first looks for these compact tokens and falls back to
 // the word search when nothing matches.
 
-// Two letters/digits joined by "-" or ".", e.g. "AG-TR", "200-10", "0.5".
-const JOINED = /[\p{L}\p{N}][-.][\p{L}\p{N}]/u;
+// Two letters/digits joined by "-", e.g. "AG-TR", "200-10". A dot alone
+// isn't enough: "0.5" would compact to "05" and match unrelated codes
+// (AN AG-FP 200-05), so decimals stay with the word search.
+const JOINED = /[\p{L}\p{N}]-[\p{L}\p{N}]/u;
 // Starts with the "AG" series prefix, e.g. "AN AG", "ag op".
 const AG_PREFIX = /^(an\s+)?ag(\s|$)/i;
 

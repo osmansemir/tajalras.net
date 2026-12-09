@@ -15,6 +15,15 @@ it("treats a bare series or 'AN AG' prefix as a code search", () => {
   expect(codeSearchTerm("ag op")).toBe("agop");
 });
 
+it("leaves decimal numbers to the word search", () => {
+  // "0.5" compacts to "05", which also matches unrelated codes such as
+  // AN AG-FP 200-05; a code search needs a letter or a hyphen.
+  expect(codeSearchTerm("0.5")).toBeNull();
+  expect(codeSearchTerm("1.5")).toBeNull();
+  expect(codeSearchTerm("1.5 t/h")).toBeNull();
+  expect(codeSearchTerm("100-0.5")).toBe("10005");
+});
+
 it("leaves ordinary searches to the word search", () => {
   expect(codeSearchTerm("soap")).toBeNull();
   expect(codeSearchTerm("oil press")).toBeNull();
