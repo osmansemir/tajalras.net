@@ -24,13 +24,11 @@ const HERO_IMAGE = {
   alt: "Wholesale warehouse with stocked pallet racks, a forklift and bundles of steel rebar",
 };
 
-const TODO = "[TODO]";
-
 const STATS = [
   { value: "2003", label: "Founded" },
   { value: "20+", label: "Years in wholesale" },
-  { value: TODO, label: "Product categories" },
-  { value: TODO, label: "Business clients" },
+  { value: "1000+", label: "Product categories" },
+  { value: "500+", label: "Business clients" },
 ];
 
 const TIMELINE = [
@@ -39,7 +37,7 @@ const TIMELINE = [
     text: "Founded as Fly General Trading, a small trading company.",
   },
   {
-    when: "[YEAR TODO]",
+    when: "2023",
     text: "Renamed Taj Alras to reflect a renewed vision, a wider product range and more efficient logistics.",
   },
   {
@@ -73,12 +71,6 @@ const AUDIENCES = [
 ];
 
 export default function About() {
-  // Hide unfilled stats on the live site; show them in development.
-  const stats =
-    process.env.NODE_ENV === "production"
-      ? STATS.filter((s) => s.value !== TODO)
-      : STATS;
-
   return (
     <main role="main" className="flex justify-center flex-1 pt-10 pb-16 px-5">
       <div className="w-full max-w-5xl space-y-10 md:space-y-14">
@@ -110,7 +102,7 @@ export default function About() {
           aria-label="Taj Alras in numbers"
           className="grid grid-cols-2 gap-4 md:grid-cols-4"
         >
-          {stats.map(({ value, label }) => (
+          {STATS.map(({ value, label }) => (
             <div
               key={label}
               className="h-full rounded-lg border bg-card p-5 text-center"
