@@ -1,0 +1,741 @@
+[
+  {
+    "name": "wheeled tractor",
+    "sub": "tractors and tillers",
+    "slug": "wheeled-tractor",
+    "short": "Diesel farm tractors from 25 to 150 hp for ploughing, tillage and haulage.",
+    "desc": "The AN AG-TR series is a farm tractor with a diesel engine for ploughing, tillage and haulage. Engine sizes run from light 25 hp single-cylinder units to heavy 150 hp tractors for large fields.",
+    "features": [
+      "Four-wheel drive, or two-wheel drive, with a multi-speed gearbox for field and road work.",
+      "Rear PTO (540 and 1000 rpm) and three-point linkage on models of 40 hp and above.",
+      "Hydraulic outlets at the rear to power loaders, tippers and implement lifts."
+    ],
+    "specs": [
+      ["Engine power", "from 25 to 150 hp"],
+      ["Drive", "4WD or 2WD, depending on model"],
+      ["Rear PTO speed", "540 and 1000 rpm on most models of 40 hp and above"],
+      ["Machine weight", "from 680 to 4800 kg"],
+      ["Length", "from 2.7 to 5.1 m"]
+    ],
+    "columns": ["Power", "Weight", "Length"],
+    "models": [
+      ["AN AG-TR 100-50", "Compact", ["from 25 to 60 hp", "from 680 to 2,200 kg", "from 2.7 to 3.5 m"]],
+      ["AN AG-TR 200-90", "Standard", ["from 70 to 100 hp", "from 2,700 kg", "about 4.1 m"]],
+      ["AN AG-TR 300-150", "Industrial", ["from 110 to 150 hp", "up to 4,800 kg", "about 5.1 m"]]
+    ]
+  },
+  {
+    "name": "crawler tractor",
+    "sub": "tractors and tillers",
+    "slug": "crawler-tractor",
+    "short": "Rubber-tracked tractors for wet paddy and soft or uneven ground.",
+    "desc": "The AN AG-CT series is a rubber-tracked farm tractor for wet paddy and soft or uneven ground. It takes tillage implements and can be fitted with a loader, an excavator arm or a cab.",
+    "features": [
+      "Rubber tracks for soft and wet ground.",
+      "Works in both dry fields and paddy.",
+      "Mounted implements: rotary tiller, ditcher, seeder and two-furrow plough."
+    ],
+    "specs": [
+      ["Engine power", "50 to 60 hp class; larger models confirmed in the quote"],
+      ["Machine weight", "from 1500 to 2200 kg"],
+      ["Track width", "from 230 to 350 mm"],
+      ["Ground clearance", "from 260 to 450 mm"],
+      ["Gears", "4 forward, 1 reverse, with high and low ranges"],
+      ["Travel speed", "up to 20 km/h (50 to 60 hp class); up to 10 km/h (heavy class)"],
+      ["Fuel", "Diesel"]
+    ],
+    "columns": ["Power", "Weight"],
+    "models": [
+      ["AN AG-CT 100-60", "Standard", ["from 50 to 60 hp", "from 1500 to 1600 kg"]],
+      ["AN AG-CT 200-HD", "Heavy", ["confirmed in the quote", "about 2200 kg"]]
+    ]
+  },
+  {
+    "name": "crawler rotary tiller",
+    "sub": "tractors and tillers",
+    "slug": "crawler-rotary-tiller",
+    "short": "Ride-on tracked diesel rotary tillers for dry fields and paddy.",
+    "desc": "The AN AG-CRT series is a ride-on tracked rotary tiller with a single-cylinder diesel engine. Dry-field and wet-and-dry versions are available in 25 and 35 classes.",
+    "features": [
+      "Ride-on tracked chassis.",
+      "Dry and paddy versions.",
+      "Rotary, weeding, backfill and ditching tools."
+    ],
+    "specs": [
+      ["Class", "25 and 35"],
+      ["Machine weight", "from 700 to 850 kg"],
+      ["Tilling width", "100 cm"],
+      ["Ditching depth", "20 cm (25 class); 35 cm (35 class)"],
+      ["Travel speed", "2 km/h (25 class); 5 km/h (35 class)"],
+      ["Fuel", "Diesel"]
+    ],
+    "columns": ["Weight", "Width"],
+    "models": [
+      ["AN AG-CRT 100-25", "25 class", ["from 700 to 750 kg", "100 cm"]],
+      ["AN AG-CRT 200-35", "35 class", ["from 750 to 850 kg", "100 cm"]]
+    ]
+  },
+  {
+    "name": "rotary tiller",
+    "sub": "tractors and tillers",
+    "slug": "rotary-tiller",
+    "short": "Tractor-mounted and walking rotary tillers from 0.85 to 2.5 m wide.",
+    "desc": "The AN AG-RO series is a rotary tiller that breaks and mixes soil for seedbed preparation. Tractor-mounted models run from the tractor's PTO at 540 rpm in working widths from 0.85 to 2.5 m, and walking power tillers with petrol or diesel engines are also offered.",
+    "features": [
+      "Three-point linkage mounting with PTO drive at 540 rpm on tractor models.",
+      "Working widths from 0.85 to 2.5 m; tractor power from 15 to 30 HP for 0.85 to 1.35 m, up to 88 to 118 kW for 2.5 m.",
+      "Tilling depth of 8 to 16 cm, with 16 to 32 blades on the 0.85 to 1.35 m models."
+    ],
+    "specs": [
+      ["Working width", "from 0.85 to 2.5 m"],
+      ["Tractor power needed", "15 to 30 HP for 0.85 to 1.35 m; 35 to 45 HP for 1.6 m; 88 to 118 kW for 2.5 m"],
+      ["PTO speed", "540 rpm"],
+      ["Tilling depth", "8 to 16 cm"],
+      ["Machine weight, tractor-mounted", "from 110 to 680 kg"],
+      ["Blades", "16 to 32 on the 0.85 to 1.35 m models"],
+      ["Working speed, 2.5 m model", "0.55 to 1.66 m/s"]
+    ],
+    "columns": ["Type", "Width", "Power", "Tractor"],
+    "models": [
+      ["AN AG-RO 100-100", "Compact", ["walking power tiller", "1.0 to 1.4 m", "4 to 11 kW, petrol or diesel", "-"]],
+      ["AN AG-RO 200-160", "Standard", ["tractor-mounted", "0.85 to 1.6 m", "-", "15 to 45 HP"]],
+      ["AN AG-RO 300-250", "Industrial", ["tractor-mounted", "up to 2.5 m", "-", "88 to 118 kW"]]
+    ]
+  },
+  {
+    "name": "mini weeder",
+    "sub": "tractors and tillers",
+    "slug": "mini-weeder",
+    "short": "Walk-behind weeders for clearing weeds and light tilling between rows.",
+    "desc": "The AN AG-MW series is a walk-behind mini weeder for clearing weeds and light tilling between crop rows. Petrol and diesel versions are available.",
+    "features": [
+      "Two or four wheel drive.",
+      "Machine widths of 30, 40 and 50 cm.",
+      "Working depth of 15 cm."
+    ],
+    "specs": [
+      ["Machine width", "30, 40 or 50 cm"],
+      ["Blade width", "20, 26 or 38 cm"],
+      ["Working depth", "15 cm"],
+      ["Engine", "Petrol or diesel"],
+      ["Start", "Manual; electric optional"]
+    ],
+    "columns": ["Engine", "Width"],
+    "models": [
+      ["AN AG-MW 100-2WD", "Two-wheel drive", ["petrol", "30 to 50 cm"]],
+      ["AN AG-MW 200-4WD", "Four-wheel drive", ["petrol or diesel", "40 or 50 cm"]]
+    ]
+  },
+  {
+    "name": "maize seeder",
+    "sub": "seeders and planters",
+    "slug": "maize-seeder",
+    "short": "Tractor-mounted maize seeders for 2 to 6 rows, with fertiliser in one pass.",
+    "desc": "The AN AG-MZS series is a tractor-mounted maize seeder that places seed and fertiliser in one pass. Models cover 2 to 6 rows, with standard or deep fertiliser placement.",
+    "features": [
+      "Sows and fertilises in the same pass.",
+      "2 to 6 rows to match tractor size and field width.",
+      "Standard or deep fertiliser placement."
+    ],
+    "specs": [
+      ["Rows", "from 2 to 6 rows"],
+      ["Tractor power needed", "from 15 to 200 hp"],
+      ["Working width", "from 1.16 to 3.3 m"],
+      ["Row spacing", "from 400 to 680 mm"],
+      ["Plant spacing, standard models", "160 to 320 mm, adjustable"],
+      ["Sowing depth", "from 3 to 5 cm"],
+      ["Machine weight", "from 158 to 458 kg"]
+    ],
+    "columns": ["Rows", "Tractor power", "Weight"],
+    "models": [
+      ["AN AG-MZS 100-2R", "Compact", ["2", "from 15 to 40 hp", "from 158 to 160 kg"]],
+      ["AN AG-MZS 200-4R", "Standard", ["3 to 4", "from 25 to 90 hp", "from 220 to 290 kg"]],
+      ["AN AG-MZS 300-6R", "Large", ["5 to 6", "from 50 to 200 hp", "from 350 to 458 kg"]]
+    ]
+  },
+  {
+    "name": "soybean seeder",
+    "sub": "seeders and planters",
+    "slug": "soybean-seeder",
+    "short": "Tractor-mounted soybean seeders for 2 to 6 rows, with fertiliser.",
+    "desc": "The AN AG-SBS series is a tractor-mounted soybean seeder with fertiliser application. Models cover 2 to 6 sowing rows.",
+    "features": [
+      "Sows and fertilises in one pass.",
+      "2 to 6 sowing rows.",
+      "Row spacing from 15 to 40 cm."
+    ],
+    "specs": [
+      ["Sowing rows", "from 2 to 6 rows"],
+      ["Row spacing", "from 15 to 40 cm"],
+      ["Plant spacing", "6 settings"],
+      ["Overall width", "from 1.0 to 2.2 m"],
+      ["Drive", "Tractor-mounted; power confirmed in the quote"]
+    ],
+    "columns": ["Rows", "Width"],
+    "models": [
+      ["AN AG-SBS 100-2R", "Compact", ["2 to 3", "from 1.0 to 1.2 m"]],
+      ["AN AG-SBS 200-4R", "Standard", ["4 to 5", "from 1.5 to 1.8 m"]],
+      ["AN AG-SBS 300-6R", "Large", ["6", "about 2.2 m"]]
+    ]
+  },
+  {
+    "name": "wheat seeder",
+    "sub": "seeders and planters",
+    "slug": "wheat-seeder",
+    "short": "Tractor-mounted wheat seed drills for 6 to 12 rows.",
+    "desc": "The AN AG-WS series is a tractor-mounted wheat seed drill. Models cover 6 to 12 rows with a rear press and levelling assembly.",
+    "features": [
+      "6 to 12 sowing rows.",
+      "Sowing depth from 30 to 50 mm.",
+      "Rear press and levelling parts."
+    ],
+    "specs": [
+      ["Rows", "from 6 to 12 rows"],
+      ["Tractor power needed", "from 12 to 35 kW"],
+      ["Row spacing", "from 150 to 250 mm"],
+      ["Sowing depth", "from 30 to 50 mm"],
+      ["Machine weight", "from 148 to 330 kg"],
+      ["Overall width", "from 1.6 to 2.4 m"]
+    ],
+    "columns": ["Rows", "Tractor power", "Weight"],
+    "models": [
+      ["AN AG-WS 100-6R", "Compact", ["6", "from 12 to 15 kW", "about 148 kg"]],
+      ["AN AG-WS 200-9R", "Standard", ["7 to 9", "from 20 to 30 kW", "-"]],
+      ["AN AG-WS 300-12R", "Large", ["12", "from 30 to 35 kW", "about 330 kg"]]
+    ]
+  },
+  {
+    "name": "peanut seeder",
+    "sub": "seeders and planters",
+    "slug": "peanut-seeder",
+    "short": "Tractor-mounted peanut planters, with ridge-forming and film-laying versions.",
+    "desc": "The AN AG-PNS series is a tractor-mounted peanut planter with fertiliser application. Ridge-forming and film-laying versions are available.",
+    "features": [
+      "Sows and fertilises in one pass.",
+      "2 to 6 rows.",
+      "Ridge versions that form, sow, fertilise and spray."
+    ],
+    "specs": [
+      ["Rows", "from 2 to 6 rows"],
+      ["Row spacing", "15 to 40 cm (flat); 20 to 28 cm (ridge)"],
+      ["Film width, film versions", "70 cm"],
+      ["Machine weight, ridge versions", "from 100 to 280 kg"],
+      ["Drive", "Tractor-mounted; power confirmed in the quote"]
+    ],
+    "columns": ["Rows", "Weight", "Width"],
+    "models": [
+      ["AN AG-PNS 100-2R", "Ridge", ["2", "from 100 to 140 kg", "-"]],
+      ["AN AG-PNS 200-4R", "Double ridge", ["4", "from 160 to 280 kg", "-"]],
+      ["AN AG-PNS 300-6R", "Flat bed", ["4 to 6", "-", "from 1.5 to 2.2 m"]]
+    ]
+  },
+  {
+    "name": "millet and vegetable seeder",
+    "sub": "seeders and planters",
+    "slug": "millet-and-vegetable-seeder",
+    "short": "Tractor-mounted seeders for millet and small vegetable seed, 4 to 10 rows.",
+    "desc": "The AN AG-VS series is a tractor-mounted seeder for millet and small vegetable seed that sows and fertilises in one pass. Models cover 4 to 10 sowing rows.",
+    "features": [
+      "Sows and fertilises in one pass.",
+      "4 to 10 sowing rows.",
+      "Row spacing adjustable from 15 to 30 cm."
+    ],
+    "specs": [
+      ["Sowing rows", "from 4 to 10 rows"],
+      ["Tractor power needed", "from 12 to 80 hp"],
+      ["Row spacing", "from 15 to 30 cm"],
+      ["Plant spacing", "from 4 to 28 cm"],
+      ["Frame width", "from 1.2 to 2.5 m"]
+    ],
+    "columns": ["Rows", "Tractor power"],
+    "models": [
+      ["AN AG-VS 100-4R", "Compact", ["4 to 5", "from 12 to 15 hp"]],
+      ["AN AG-VS 200-8R", "Standard", ["6 to 8", "from 12 to 50 hp"]],
+      ["AN AG-VS 300-10R", "Large", ["10", "from 30 to 80 hp"]]
+    ]
+  },
+  {
+    "name": "film mulching seeder",
+    "sub": "seeders and planters",
+    "slug": "film-mulching-seeder",
+    "short": "Tractor-mounted seeders that lay mulch film and plant through it.",
+    "desc": "The AN AG-FS series is a tractor-mounted seeder that lays mulch film and sows through it. Models cover 2 to 4 rows and carry a fertiliser box.",
+    "features": [
+      "Lays film and plants through it.",
+      "2 to 4 rows.",
+      "Duckbill planters with 7 plant spacing settings."
+    ],
+    "specs": [
+      ["Rows", "from 2 to 4 rows"],
+      ["Tractor power needed", "from 12 to 50 hp"],
+      ["Row spacing", "from 33 to 58 cm"],
+      ["Plant spacing", "16.5 to 40 cm in 7 settings"],
+      ["Film width", "from 70 to 120 cm"],
+      ["Machine weight", "from 170 to 380 kg"]
+    ],
+    "columns": ["Rows", "Tractor power", "Weight"],
+    "models": [
+      ["AN AG-FS 100-2R", "Compact", ["2", "from 12 to 40 hp", "about 170 kg"]],
+      ["AN AG-FS 200-3R", "Standard", ["3", "from 30 to 50 hp", "about 190 kg"]],
+      ["AN AG-FS 300-4R", "Large", ["4", "from 30 to 40 hp", "about 380 kg"]]
+    ]
+  },
+  {
+    "name": "walk-behind seeder",
+    "sub": "seeders and planters",
+    "slug": "walk-behind-seeder",
+    "short": "Multi-crop seeders for walking tractors and micro tillers, 3 to 7 rows.",
+    "desc": "The AN AG-WBS series is a multi-crop seeder driven by a walking tractor or micro tiller. Models cover 3 to 7 rows.",
+    "features": [
+      "Works behind a walking tractor or micro tiller.",
+      "3 to 7 rows.",
+      "Fertiliser box on selected models."
+    ],
+    "specs": [
+      ["Rows", "from 3 to 7 rows"],
+      ["Working width", "from 0.5 to 1.35 m"],
+      ["Row spacing", "from 140 to 300 mm"],
+      ["Machine weight", "from 21.5 to 46 kg"],
+      ["Drive", "Micro tiller, or walking tractor of 6 to 12 hp"]
+    ],
+    "columns": ["Rows", "Weight"],
+    "models": [
+      ["AN AG-WBS 100-3R", "Micro", ["3", "about 21.5 kg"]],
+      ["AN AG-WBS 200-5R", "Standard", ["5", "about 45 kg"]],
+      ["AN AG-WBS 300-7R", "Wide", ["7", "about 46 kg"]]
+    ]
+  },
+  {
+    "name": "maize harvester",
+    "sub": "harvesting",
+    "slug": "maize-harvester",
+    "short": "Compact walk-behind, ride-on and tractor-mounted maize harvesters.",
+    "desc": "The AN AG-MZH series is a compact maize harvester for small and medium fields. Walk-behind, ride-on and tractor-mounted versions cover 1 to 3 rows.",
+    "features": [
+      "1 to 3 rows.",
+      "Walk-behind, ride-on and tractor-mounted types.",
+      "Stalk chopping back to the field on selected models."
+    ],
+    "specs": [
+      ["Rows", "from 1 to 3 rows"],
+      ["Types", "Walk-behind, ride-on, tractor-mounted"],
+      ["Power", "15 to 25 hp diesel (self-powered); 30 to 50 hp tractor (mounted sets)"],
+      ["Machine weight, 1-row and header units", "from 124 to 580 kg"]
+    ],
+    "columns": ["Rows", "Weight", "Power", "Tractor power"],
+    "models": [
+      ["AN AG-MZH 100-1R", "Walk-behind", ["1", "from 124 to 360 kg", "-", "-"]],
+      ["AN AG-MZH 200-RO", "Ride-on", ["-", "about 580 kg", "18 or 25 hp", "-"]],
+      ["AN AG-MZH 300-3R", "Tractor-mounted", ["2 to 3", "-", "-", "from 30 to 50 hp"]]
+    ]
+  },
+  {
+    "name": "peanut harvester",
+    "sub": "harvesting",
+    "slug": "peanut-harvester",
+    "short": "Tractor-drawn peanut harvesters that lift plants and shake off soil.",
+    "desc": "The AN AG-PNH series is a tractor-drawn peanut harvester that lifts the plants and shakes off soil. Harvest widths run from 80 to 215 cm.",
+    "features": [
+      "Lifts plants and separates soil.",
+      "Harvest widths from 80 to 215 cm.",
+      "Chain, vibrating-screen and wide-body types."
+    ],
+    "specs": [
+      ["Harvest width", "from 80 to 215 cm"],
+      ["Tractor power needed", "from 13.3 to 88 kW"],
+      ["Machine weight", "from 230 to 1080 kg"],
+      ["Types", "Chain, vibrating screen, wide-body"]
+    ],
+    "columns": ["Width", "Tractor power", "Weight"],
+    "models": [
+      ["AN AG-PNH 100-80", "Compact", ["80 cm", "from 13.3 to 20.7 kW", "about 230 kg"]],
+      ["AN AG-PNH 200-150", "Standard", ["130 to 150 cm", "from 29.6 to 40.5 kW", "from 520 to 550 kg"]],
+      ["AN AG-PNH 300-215", "Large", ["165 to 215 cm", "from 59.2 to 88 kW", "from 820 to 1080 kg"]]
+    ]
+  },
+  {
+    "name": "potato harvester",
+    "sub": "harvesting",
+    "slug": "potato-harvester",
+    "short": "Tractor-mounted potato diggers that lift tubers and sieve out soil.",
+    "desc": "The AN AG-PTH series is a tractor-mounted potato harvester that digs tubers and sieves out soil. Working widths run from 0.6 to 1.8 m.",
+    "features": [
+      "Working depth from 15 to 30 cm.",
+      "Lifting rate of 98 percent or more.",
+      "Skin damage of 2 percent or less."
+    ],
+    "specs": [
+      ["Working width", "from 0.6 to 1.8 m"],
+      ["Working depth", "from 15 to 30 cm"],
+      ["Tractor power needed", "from 20 to 120 hp"],
+      ["Machine weight", "from 215 to 475 kg"],
+      ["PTO speed", "540 to 560 rpm"],
+      ["Work rate", "about 0.2 to 1 ha per hour"]
+    ],
+    "columns": ["Width", "Tractor power", "Weight"],
+    "models": [
+      ["AN AG-PTH 100-80", "Compact", ["0.6 to 0.8 m", "from 20 to 45 hp", "from 215 to 255 kg"]],
+      ["AN AG-PTH 200-100", "Standard", ["0.9 to 1.3 m", "from 30 to 80 hp", "from 275 to 365 kg"]],
+      ["AN AG-PTH 300-180", "Large", ["1.6 to 1.8 m", "from 60 to 120 hp", "from 425 to 475 kg"]]
+    ]
+  },
+  {
+    "name": "multi-crop thresher",
+    "sub": "threshing and shelling",
+    "slug": "multi-crop-thresher",
+    "short": "Threshers for rice, wheat, sorghum, millet and soybean, 0.5 to 3 t/h.",
+    "desc": "The AN AG-TH series threshes rice, wheat, sorghum, millet, soybean and similar crops, separating the grain from the straw and cleaning it in a single pass. Sizes run from a compact single-farm unit to an industrial machine for grain stations, with electric motor, diesel engine or tractor PTO drive.",
+    "features": [
+      "Threshing, separation and cleaning in one pass: drum, concave, fan and vibrating screens share one frame.",
+      "Multi-crop: adjustable screens and drum settings for rice, wheat, sorghum, millet, soybean and similar crops.",
+      "Choice of drive: electric motor, diesel or petrol engine, or tractor PTO, depending on size."
+    ],
+    "specs": [
+      ["Rated grain output", "from 0.5 to 3 t/h"],
+      ["Drive power", "from 2 to 16 kW"],
+      ["Voltage and drive options", "220 V single-phase, 380 V three-phase; diesel or petrol engine; tractor PTO on larger units"],
+      ["Machine weight", "from 80 to 630 kg"],
+      ["Length", "from 0.75 to 2.5 m"]
+    ],
+    "columns": ["Capacity", "Power", "Weight"],
+    "models": [
+      ["AN AG-TH 100-1", "Compact", ["from 0.5 to 1 t/h", "from 2 to 8 kW", "from 80 to 160 kg"]],
+      ["AN AG-TH 200-2", "Standard", ["from 1 to 2 t/h", "from 7 to 16 kW", "from 150 to 580 kg"]],
+      ["AN AG-TH 300-3", "Industrial", ["from 2 to 3 t/h", "from 11 to 16 kW", "from 450 to 630 kg"]]
+    ]
+  },
+  {
+    "name": "rice thresher",
+    "sub": "threshing and shelling",
+    "slug": "rice-thresher",
+    "short": "Paddy threshers that strip, clean and screen rice in one pass.",
+    "desc": "The AN AG-RT series is a paddy rice thresher that strips grain from the cut stalks and cleans it with a fan and screens in the same pass. Compact electric models suit small farms, and diesel or petrol models are available where there is no grid power.",
+    "features": [
+      "Threshing drum, fan and cleaning screen in one frame, so grain leaves ready for bagging.",
+      "Light, low frames that two people can move; wheels on the larger models.",
+      "Electric, petrol or diesel drive to suit the site."
+    ],
+    "specs": [
+      ["Rated paddy output", "from 0.4 to 1 t/h"],
+      ["Drive power", "from 2 to 6 kW"],
+      ["Machine weight", "from 80 to 400 kg"],
+      ["Length", "from 0.75 to 2.4 m"],
+      ["Voltage options", "110 to 415 V, single or three phase, 50 or 60 Hz; petrol or diesel engine on request"]
+    ],
+    "columns": ["Capacity", "Power", "Weight"],
+    "models": [
+      ["AN AG-RT 100-0.5", "Compact", ["from 0.4 to 0.6 t/h", "from 2 to 3 kW", "from 80 to 140 kg"]],
+      ["AN AG-RT 200-1", "Standard", ["from 0.8 to 1 t/h", "from 5 to 6 kW", "from 140 to 400 kg"]]
+    ]
+  },
+  {
+    "name": "maize sheller",
+    "sub": "threshing and shelling",
+    "slug": "maize-sheller",
+    "short": "Maize shellers that strip kernels and blow away husk, up to 5 t/h.",
+    "desc": "The AN AG-MS series strips maize kernels from the cob and separates the cobs and husk in a single pass. Models run from small electric hand-fed units to engine-driven shellers for village and store use.",
+    "features": [
+      "Spiral or beater drum that strips kernels without crushing the grain.",
+      "Built-in cleaning that blows husk and cob fragments away from the kernels.",
+      "Electric, diesel, petrol or tractor-PTO drive to match the site."
+    ],
+    "specs": [
+      ["Kernel output", "from 0.4 to 5 t/h"],
+      ["Drive power", "from 1.5 to 7.5 kW"],
+      ["Machine weight", "from 25 to 500 kg"],
+      ["Voltage options", "220 V single-phase, 380 V three-phase; diesel, petrol or tractor PTO on larger units"]
+    ],
+    "columns": ["Capacity", "Power", "Weight"],
+    "models": [
+      ["AN AG-MS 100-0.5", "Compact", ["from 0.4 to 0.6 t/h", "from 1.5 to 2.2 kW", "from 25 to 120 kg"]],
+      ["AN AG-MS 200-1", "Standard", ["from 0.5 to 1.2 t/h", "7.5 kW or 12 hp", "from 60 to 240 kg"]],
+      ["AN AG-MS 300-5", "Industrial", ["up to 5 t/h", "7.5 kW motor or 12 hp diesel", "about 500 kg"]]
+    ]
+  },
+  {
+    "name": "peanut picker",
+    "sub": "threshing and shelling",
+    "slug": "peanut-picker",
+    "short": "Peanut pickers that strip pods from the plants, from small to trailed units.",
+    "desc": "The AN AG-PNP series is a peanut picking machine that strips pods from the plants. Sizes run from a small hand-held-feed unit to large trailed machines.",
+    "features": [
+      "Semi-automatic and full-feed models.",
+      "Dry-only and wet-and-dry types.",
+      "Automatic bagging on larger units."
+    ],
+    "specs": [
+      ["Output, small and mid models", "about 100 kg to 1.5 t per hour"],
+      ["Drive power", "2.2 to 22 kW electric; diesel or tractor PTO on larger units"],
+      ["Machine weight", "from 30 to 2300 kg"]
+    ],
+    "columns": ["Output", "Power", "Weight"],
+    "models": [
+      ["AN AG-PNP 100-04", "Compact", ["about 100 to 400 kg per hour", "from 2.2 to 3 kW", "-"]],
+      ["AN AG-PNP 200-15", "Standard", ["from 0.8 to 1.5 t per hour", "from 5.5 to 7.5 kW or 12 hp diesel", "-"]],
+      ["AN AG-PNP 300-HD", "Large", ["-", "22 kW and above", "from 720 to 2300 kg"]]
+    ]
+  },
+  {
+    "name": "peanut sheller",
+    "sub": "threshing and shelling",
+    "slug": "peanut-sheller",
+    "short": "Peanut shellers for oil processing or seed, 200 to 1500 kg per hour.",
+    "desc": "The AN AG-PNL series is a peanut shelling machine for oil processing or seed preparation. Capacities run from 200 to 1500 kg per hour.",
+    "features": [
+      "Shelling rate of 96 percent or more.",
+      "Models for oil processing and for planting seed.",
+      "Fan separation of shells."
+    ],
+    "specs": [
+      ["Capacity", "200 to 1500 kg per hour"],
+      ["Shelling rate", "96 percent or more"],
+      ["Drive power", "about 2.2 to 6 kW in total, by model"],
+      ["Machine weight", "from 53 to 595 kg"]
+    ],
+    "columns": ["Capacity", "Weight"],
+    "models": [
+      ["AN AG-PNL 100-03", "Compact", ["from 200 to 600 kg per hour", "from 53 to 140 kg"]],
+      ["AN AG-PNL 200-08", "Standard", ["from 600 to 1000 kg per hour", "from 160 to 300 kg"]],
+      ["AN AG-PNL 300-15", "Line", ["1500 kg per hour or more", "about 595 kg"]]
+    ]
+  },
+  {
+    "name": "air-screen grain cleaner",
+    "sub": "threshing and shelling",
+    "slug": "air-screen-grain-cleaner",
+    "short": "Air-and-screen cleaners that take dust, husk and off-size grain out.",
+    "desc": "The AN AG-GC series cleans grain and seed with air and screens, taking out dust, husks, straw and oversize or undersize particles. It is the first cleaning step for most mills, stores and seed plants.",
+    "features": [
+      "Air stream lifts dust and light husks away from the grain.",
+      "Two or more screen layers take out coarse and fine impurities.",
+      "Screens and air can be changed to suit wheat, maize, sesame, beans and more."
+    ],
+    "specs": [
+      ["Capacity", "from 1 to 13 t/h"],
+      ["Installed power", "from 0.74 to 6.7 kW"],
+      ["Machine weight", "from 400 to 3500 kg"],
+      ["Voltage", "380 V three-phase"],
+      ["Screen layers", "2 to 4 or more, set to the grain"]
+    ],
+    "columns": ["Capacity", "Power", "Weight"],
+    "models": [
+      ["AN AG-GC 100-2", "Compact", ["from 1 to 3 t/h", "about 3.75 kW", "about 400 kg"]],
+      ["AN AG-GC 200-5", "Standard", ["from 3 to 10 t/h", "about 6.7 kW", "about 3,500 kg"]],
+      ["AN AG-GC 300-10", "Industrial", ["from 8 to 13 t/h", "about 0.74 kW (pre-cleaner)", "about 680 kg"]]
+    ]
+  },
+  {
+    "name": "oil press",
+    "sub": "grain and oil processing",
+    "slug": "oil-press",
+    "short": "Screw oil presses for edible oil, 3.5 to 20 tonnes of seed per day.",
+    "desc": "The AN AG-OP series is a screw oil press for extracting edible oil from oilseeds. Electric models process from 3.5 to 20 tonnes of seed in 24 hours.",
+    "features": [
+      "Continuous screw pressing.",
+      "Residual oil in the cake from 6 to 8 percent.",
+      "Slow rotating shaft at 28 to 40 rpm."
+    ],
+    "specs": [
+      ["Processing capacity", "from 3.5 to 20 t per 24 h"],
+      ["Motor power", "from 7.5 to 30 kW"],
+      ["Residual oil in cake", "from 6 to 8 %"],
+      ["Shaft speed", "from 28 to 40 rpm"],
+      ["Bare machine weight", "from 460 to 1100 kg"],
+      ["Length", "from 1.64 to 2.3 m"]
+    ],
+    "columns": ["Capacity", "Power", "Weight"],
+    "models": [
+      ["AN AG-OP 100-5", "Compact", ["from 3.5 to 5 t per 24 h", "from 7.5 to 11 kW", "from 460 to 500 kg"]],
+      ["AN AG-OP 200-10", "Standard", ["from 7 to 12 t per 24 h", "from 11 to 18.5 kW", "from 600 to 950 kg"]],
+      ["AN AG-OP 300-20", "Industrial", ["from 13 to 20 t per 24 h", "from 22 to 30 kW", "from 900 to 1100 kg"]]
+    ]
+  },
+  {
+    "name": "grain flattening machine",
+    "sub": "grain and oil processing",
+    "slug": "grain-flattening-machine",
+    "short": "Roller flakers for wheat, oats, maize and soybeans, up to 1.5 t per hour.",
+    "desc": "The AN AG-GF series is a roller machine that flattens wheat, oats, maize and soybeans. Outputs run from 200 kg to 1.5 tonnes per hour.",
+    "features": [
+      "Flattens several grain types.",
+      "Painted and stainless steel versions.",
+      "Top hopper feed."
+    ],
+    "specs": [
+      ["Output", "200 kg to 1.5 t per hour"],
+      ["Motor power", "from 2.2 to 4 kW"],
+      ["Voltage", "220 or 380 V; 380 V on the largest"],
+      ["Machine weight", "from 78 to 163 kg"]
+    ],
+    "columns": ["Output", "Power"],
+    "models": [
+      ["AN AG-GF 100-02", "Compact", ["from 200 to 450 kg per hour", "from 2.2 to 3 kW"]],
+      ["AN AG-GF 200-08", "Standard", ["from 600 to 800 kg per hour", "4 kW"]],
+      ["AN AG-GF 300-15", "Large", ["from 1 to 1.5 t per hour", "4 kW"]]
+    ]
+  },
+  {
+    "name": "starch pulp separator",
+    "sub": "grain and oil processing",
+    "slug": "starch-pulp-separator",
+    "short": "Pulp and residue separators for cassava, sweet potato and other roots.",
+    "desc": "The AN AG-PS series is a pulp and residue separator for root crops such as cassava and sweet potato. Outputs run from 400 kg to about 1.5 tonnes per hour.",
+    "features": [
+      "Crushes and separates pulp from residue.",
+      "Painted and stainless steel versions.",
+      "Top hopper feed."
+    ],
+    "specs": [
+      ["Output", "400 kg to about 1.5 t per hour"],
+      ["Voltage", "220 or 380 V; 380 V on the largest"],
+      ["Motor, largest model", "4.5 to 5.5 kW"],
+      ["Length", "0.65 to 1.1 m"]
+    ],
+    "columns": ["Output", "Power"],
+    "models": [
+      ["AN AG-PS 100-04", "Compact", ["about 400 kg per hour", "-"]],
+      ["AN AG-PS 200-08", "Standard", ["about 800 kg per hour", "-"]],
+      ["AN AG-PS 300-15", "Large", ["about 1.5 t per hour", "from 4.5 to 5.5 kW"]]
+    ]
+  },
+  {
+    "name": "seed sorting machine",
+    "sub": "grain and oil processing",
+    "slug": "seed-sorting-machine",
+    "short": "Fan and vibrating-screen graders for melon seeds, 250 or 500 kg per hour.",
+    "desc": "The AN AG-MSS series is a fan and vibrating-screen machine that grades melon seeds. Capacities are 250 and 500 kg per hour.",
+    "features": [
+      "Suction fan and vibrating screen.",
+      "Single or double layer.",
+      "Painted or 304 stainless steel."
+    ],
+    "specs": [
+      ["Capacity", "250 or 500 kg per hour"],
+      ["Fan motor", "0.75 or 1.1 kW"],
+      ["Vibration motor", "0.75 kW"],
+      ["Machine weight", "from 120 to 180 kg"]
+    ],
+    "columns": ["Capacity", "Weight"],
+    "models": [
+      ["AN AG-MSS 100-250", "Compact", ["250 kg per hour", "about 120 kg"]],
+      ["AN AG-MSS 200-500", "Standard", ["500 kg per hour", "about 180 kg"]]
+    ]
+  },
+  {
+    "name": "seed and nut roaster",
+    "sub": "grain and oil processing",
+    "slug": "seed-and-nut-roaster",
+    "short": "Pan and drum roasters for seeds and nuts, 6 to 30 kg per hour.",
+    "desc": "The AN AG-NR series is a drum or pan roaster for seeds and nuts. Capacities run from 6 to 30 kg per hour.",
+    "features": [
+      "Vertical pan and horizontal drum types.",
+      "Four size steps.",
+      "Rotating drum on horizontal models."
+    ],
+    "specs": [
+      ["Capacity", "from 6 to 30 kg per hour"],
+      ["Types", "Vertical pan, horizontal drum"],
+      ["Length", "0.86 to 1.56 m"],
+      ["Heating and power", "Confirmed in the quote"]
+    ],
+    "columns": ["Capacity"],
+    "models": [
+      ["AN AG-NR 100-06", "Compact", ["from 6 to 10 kg per hour"]],
+      ["AN AG-NR 200-20", "Standard", ["about 20 kg per hour"]],
+      ["AN AG-NR 300-30", "Large", ["from 25 to 30 kg per hour"]]
+    ]
+  },
+  {
+    "name": "chaff cutter",
+    "sub": "feed and wood processing",
+    "slug": "chaff-cutter",
+    "short": "Electric chaff cutters for straw and green fodder, 0.4 to 6 t/h.",
+    "desc": "The AN AG-CHC series is an electric chaff cutter that chops straw and green fodder for livestock. Outputs run from 0.4 to 6 tonnes per hour.",
+    "features": [
+      "Chops straw, groundnut haulm and grass.",
+      "Horizontal models with conveyor feed.",
+      "Combined grain-crushing versions."
+    ],
+    "specs": [
+      ["Output, fresh fodder", "from 0.4 to 6 t/h"],
+      ["Motor", "about 3 to 7.5 kW"],
+      ["Voltage", "220 or 380 V, 50 Hz"],
+      ["Machine weight", "from 44 to 220 kg"]
+    ],
+    "columns": ["Output", "Weight", "Power"],
+    "models": [
+      ["AN AG-CHC 100-06", "Compact", ["from 0.4 to 1 t/h", "from 44 to 70 kg", "-"]],
+      ["AN AG-CHC 200-28", "Standard", ["from 2 to 2.8 t/h", "-", "from 3 to 4 kW"]],
+      ["AN AG-CHC 300-50", "Large", ["from 5 to 6 t/h", "about 220 kg", "7.5 kW"]]
+    ]
+  },
+  {
+    "name": "feed pellet machine",
+    "sub": "feed and wood processing",
+    "slug": "feed-pellet-machine",
+    "short": "Flat-die pellet mills for livestock and poultry feed, up to 3 t per hour.",
+    "desc": "The AN AG-FP series is a flat-die feed pellet machine for livestock and poultry feed. Outputs run from 50 kg to 3 tonnes per hour.",
+    "features": [
+      "Turns mixed feed meal into pellets.",
+      "Eight size steps.",
+      "Electric drive; diesel version on selected sizes."
+    ],
+    "specs": [
+      ["Output", "50 kg to 3 t per hour"],
+      ["Motor power", "from 3 to 45 kW"],
+      ["Machine weight", "from 90 to 1200 kg"]
+    ],
+    "columns": ["Output", "Power"],
+    "models": [
+      ["AN AG-FP 100-015", "Compact", ["from 50 to 150 kg per hour", "from 3 to 4 kW"]],
+      ["AN AG-FP 200-05", "Standard", ["from 200 to 700 kg per hour", "from 7.5 to 22 kW"]],
+      ["AN AG-FP 300-30", "Large", ["from 1 to 3 t per hour", "from 30 to 45 kW"]]
+    ]
+  },
+  {
+    "name": "biomass pellet machine",
+    "sub": "feed and wood processing",
+    "slug": "biomass-pellet-machine",
+    "short": "Pellet mills that press wood and biomass into fuel pellets.",
+    "desc": "The AN AG-BP series is a pellet mill that presses wood and biomass material into fuel pellets. Outputs run from 100 to 1000 kg per hour.",
+    "features": [
+      "Seven size steps.",
+      "Electric, diesel and PTO-driven versions.",
+      "Control box with electric models."
+    ],
+    "specs": [
+      ["Output", "from 100 to 1000 kg per hour"],
+      ["Power", "7.5 to 55 kW electric; 32 hp diesel or PTO"],
+      ["Machine weight", "from 350 to 1600 kg"]
+    ],
+    "columns": ["Output", "Power"],
+    "models": [
+      ["AN AG-BP 100-02", "Compact", ["from 100 to 250 kg per hour", "from 7.5 to 15 kW"]],
+      ["AN AG-BP 200-04", "Standard", ["from 250 to 500 kg per hour", "from 22 to 30 kW or 32 hp"]],
+      ["AN AG-BP 300-10", "Large", ["from 600 to 1000 kg per hour", "from 45 to 55 kW"]]
+    ]
+  },
+  {
+    "name": "wood chipper",
+    "sub": "feed and wood processing",
+    "slug": "wood-chipper",
+    "short": "Wood crushers that turn branches and offcuts into chips or sawdust.",
+    "desc": "The AN AG-WC series is a wood crusher that reduces branches and offcuts to chips or sawdust. Outputs run from 0.3 to 7 tonnes per hour.",
+    "features": [
+      "Fixed electric models in several sizes.",
+      "Sawdust versions.",
+      "Mobile diesel version."
+    ],
+    "specs": [
+      ["Output", "from 0.3 to 7 t/h"],
+      ["Power", "7.5 to 75 kW electric; 32 hp diesel on mobile model"],
+      ["Mobile model", "700 kg; wood up to 15 cm across"]
+    ],
+    "columns": ["Output", "Power"],
+    "models": [
+      ["AN AG-WC 100-1", "Compact", ["from 0.3 to 1.5 t/h", "from 7.5 to 30 kW"]],
+      ["AN AG-WC 200-3", "Standard", ["from 1.2 to 3.5 t/h", "from 22 to 37 kW"]],
+      ["AN AG-WC 300-7", "Large", ["from 6 to 7 t/h", "75 kW"]]
+    ]
+  }
+]

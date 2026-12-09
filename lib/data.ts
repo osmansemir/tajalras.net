@@ -10,6 +10,7 @@ import {
   RawCategory,
 } from "@/types";
 import { getSupabase } from "@/lib/supabase/public";
+import { codeSearchTerm } from "@/lib/search";
 
 const PAGE_LIMIT = 10;
 
@@ -261,18 +262,32 @@ function toPrefixQuery(searchString: string) {
 
 // unstable_cache includes the function arguments in the cache key, so each
 // search string / category gets its own cache entry.
+// Products whose search vector matches a tsquery.
+async function searchTsv(query: string, config: "english" | "simple") {
+  const { data, error } = await getSupabase()
+    .from("products")
+    .select(PRODUCT_COLUMNS)
+    .textSearch("tsv", query, { config });
+  if (error) throw new Error(error.message);
+  return data;
+}
+
 const cachedSearchProducts = unstable_cache(
   async (searchString: string) => {
+    // A model-code search ("AG-TR", "200-10") tries the whole code first,
+    // then codes starting with it, before the ordinary word search.
+    const code = codeSearchTerm(searchString);
+    if (code) {
+      for (const query of [code, `${code}:*`]) {
+        const hits = await searchTsv(query, "simple");
+        if (hits.length > 0) return hits;
+      }
+    }
     const query = toPrefixQuery(searchString);
     if (!query) return [];
-    const { data, error } = await getSupabase()
-      .from("products")
-      .select(PRODUCT_COLUMNS)
-      .textSearch("tsv", query, { config: "english" });
-    if (error) throw new Error(error.message);
-    return data;
+    return searchTsv(query, "english");
   },
-  ["search-products-v4"],
+  ["search-products-v5"],
   CACHE_OPTIONS,
 );
 
