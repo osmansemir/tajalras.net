@@ -17,15 +17,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is there a minimum order quantity?",
-    a: "[TODO: minimum order quantity answer]",
+    a: "Minimum quantities depend on the product. Message us on WhatsApp or email us with what you need and we'll confirm the details.",
   },
   {
     q: "Which areas do you deliver to?",
-    a: "[TODO: delivery areas answer]",
+    a: "Delivery depends on your location and order. Get in touch with your delivery location and we'll let you know the options.",
   },
   {
     q: "How quickly do you reply?",
-    a: "[TODO: reply time answer]",
+    a: "We reply during our business hours, Monday to Saturday. For the quickest answer, message us on WhatsApp.",
   },
 ];
 
