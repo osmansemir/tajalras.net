@@ -12,6 +12,9 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import PerfumeDetails from "@/components/products/perfume-details";
+import ProductGallery from "@/components/products/product-gallery";
+import ProductModels from "@/components/products/product-models";
+import ProductSpecs from "@/components/products/product-specs";
 import WhatsappIcon from "@/components/whatsapp-icon";
 import { getBrands, getProductDetail, getProducts } from "@/lib/data";
 import { productInquiryLink } from "@/lib/site";
@@ -109,24 +112,28 @@ export default async function ProductPage({ params }: Props) {
       </Breadcrumb>
 
       <div className="grid gap-8 md:grid-cols-2 max-w-6xl mx-auto">
-        {/* Perfume box photos are portrait and fill their frame. */}
-        <div
-          className={cn(
-            "relative w-full bg-card border",
-            perfume ? "aspect-4/5 overflow-hidden rounded-lg" : "aspect-4/3",
-          )}
-        >
-          <Image
-            alt={name}
-            src={product.img}
-            fill
-            preload
-            className={perfume ? "object-cover" : "object-contain"}
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        </div>
+        {product.images.length > 0 ? (
+          <ProductGallery images={product.images} name={name} />
+        ) : (
+          /* Perfume box photos are portrait and fill their frame. */
+          <div
+            className={cn(
+              "relative w-full bg-card border",
+              perfume ? "aspect-4/5 overflow-hidden rounded-lg" : "aspect-4/3",
+            )}
+          >
+            <Image
+              alt={name}
+              src={product.img}
+              fill
+              preload
+              className={perfume ? "object-cover" : "object-contain"}
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+        )}
 
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           <h1 className="text-3xl md:text-4xl font-bold">{name}</h1>
           <Link
             href={subCategoryHref}
@@ -138,6 +145,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="font-serif whitespace-pre-line leading-relaxed">
             {product.desc}
           </p>
+          <ProductSpecs features={product.features} specs={product.specs} />
           <Button
             className="w-full sm:w-fit bg-green-600 hover:bg-green-500 duration-75 dark:text-white ease-in-out"
             asChild
@@ -148,6 +156,12 @@ export default async function ProductPage({ params }: Props) {
             </a>
           </Button>
         </div>
+        {/* Full width so every column, including Quote, fits on desktop. */}
+        {product.models.length > 0 && (
+          <div className="min-w-0 md:col-span-2">
+            <ProductModels product={product} models={product.models} />
+          </div>
+        )}
       </div>
     </main>
   );
