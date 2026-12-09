@@ -14,6 +14,15 @@ export const productInquiryLink = (product: { id: number; name: string }) =>
     `Hi, I'm interested in ${titleCase(product.name)} (${SITE_URL}${productHref(product)}).`,
   );
 
+// WhatsApp chat pre-filled with a quote request for one model of a machine.
+export const modelQuoteLink = (
+  product: { id: number; name: string },
+  code: string,
+) =>
+  whatsappLink(
+    `Hi, I'd like a quote for the ${titleCase(product.name)}, model ${code} (${SITE_URL}${productHref(product)}).`,
+  );
+
 // Contact details shown on /contact and the home page contact section.
 // Bracketed values are placeholders until the real details are provided.
 export const CONTACT = {

@@ -52,3 +52,24 @@ export type PerfumeInfo = {
 export type ProductWithPerfume = Product & {
   perfume: PerfumeInfo | null;
 };
+
+export type ProductImage = { src: string; alt: string | null };
+
+// One label/value pair: a spec row, or one cell of a model row.
+export type ProductSpec = { label: string; value: string };
+
+// One row of a product's model table, e.g. "AN AG-TR 200-90".
+export type ProductModel = {
+  code: string;
+  version: string | null;
+  attrs: ProductSpec[];
+};
+
+// Everything the product page shows. The lists are empty for products
+// without gallery photos, specs or models.
+export type ProductDetail = ProductWithPerfume & {
+  features: string[];
+  images: ProductImage[];
+  specs: ProductSpec[];
+  models: ProductModel[];
+};

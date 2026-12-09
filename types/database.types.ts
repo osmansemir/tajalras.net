@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -164,6 +164,105 @@ export type Database = {
           },
         ]
       }
+      product_images: {
+        Row: {
+          alt: string | null
+          id: number
+          product_id: number
+          sort_order: number
+          src: string
+        }
+        Insert: {
+          alt?: string | null
+          id?: number
+          product_id: number
+          sort_order?: number
+          src: string
+        }
+        Update: {
+          alt?: string | null
+          id?: number
+          product_id?: number
+          sort_order?: number
+          src?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_models: {
+        Row: {
+          attrs: NonNullable<Json>
+          code: string
+          id: number
+          product_id: number
+          sort_order: number
+          version: string | null
+        }
+        Insert: {
+          attrs?: NonNullable<Json>
+          code: string
+          id?: number
+          product_id: number
+          sort_order?: number
+          version?: string | null
+        }
+        Update: {
+          attrs?: NonNullable<Json>
+          code?: string
+          id?: number
+          product_id?: number
+          sort_order?: number
+          version?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_models_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_specs: {
+        Row: {
+          id: number
+          label: string
+          product_id: number
+          sort_order: number
+          value: string
+        }
+        Insert: {
+          id?: number
+          label: string
+          product_id: number
+          sort_order?: number
+          value: string
+        }
+        Update: {
+          id?: number
+          label?: string
+          product_id?: number
+          sort_order?: number
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_specs_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_variants: {
         Row: {
           barcode: string | null
@@ -207,6 +306,7 @@ export type Database = {
           created_at: string
           desc: string
           featured: boolean | null
+          features: string[]
           id: number
           img: string
           name: string
@@ -221,6 +321,7 @@ export type Database = {
           created_at?: string
           desc: string
           featured?: boolean | null
+          features?: string[]
           id?: number
           img: string
           name: string
@@ -235,6 +336,7 @@ export type Database = {
           created_at?: string
           desc?: string
           featured?: boolean | null
+          features?: string[]
           id?: number
           img?: string
           name?: string

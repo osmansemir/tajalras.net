@@ -3,10 +3,14 @@ import {
   Brand,
   CategoryMap,
   PerfumeGender,
+  ProductDetail,
+  ProductModel,
+  ProductSpec,
   ProductWithPerfume,
   RawCategory,
 } from "@/types";
 import { getSupabase } from "@/lib/supabase/public";
+import { codeSearchTerm } from "@/lib/search";
 
 const PAGE_LIMIT = 10;
 
@@ -14,6 +18,16 @@ const PAGE_LIMIT = 10;
 // POST /api/revalidate (called by a Supabase webhook) refreshes it sooner.
 const REVALIDATE_SECONDS = 3600;
 const CACHE_OPTIONS = { revalidate: REVALIDATE_SECONDS, tags: ["products"] };
+
+// Every cache key starts with the database host. Vercel's data cache is
+// shared between production and preview deployments, so without it a
+// preview pointed at another database reads production's cached results,
+// and switching databases serves the old one's data until the cache
+// expires. With it, a new database starts with its own cache.
+const DB_CACHE_KEY = `db:${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "none")
+  .replace(/^https?:\/\//, "")
+  .replace(/\/.*$/, "")}`;
+const cacheKey = (name: string) => [DB_CACHE_KEY, name];
 
 // Only the columns the UI renders; avoids sending the `tsv` search vector etc.
 const PRODUCT_COLUMNS =
@@ -26,6 +40,15 @@ const PERFUME_COLUMNS = `${PRODUCT_COLUMNS},
   perfume_details(code, gender, concentration, scent_family, top_notes, heart_notes, base_notes, box_color, accent_color),
   product_variants(size_ml, is_default),
   perfume_inspirations(original_brand, original_name)`;
+
+// The product page also loads gallery photos, specs and models. Card lists
+// don't, so they keep the lighter PRODUCT_COLUMNS / PERFUME_COLUMNS.
+// Fetched in a separate query so a database without these tables (the old
+// taj-alras-db, before the switch) still serves the product itself.
+const DETAIL_EXTRA_COLUMNS = `features,
+  product_images(src, alt, sort_order),
+  product_specs(label, value, sort_order),
+  product_models(code, version, attrs, sort_order)`;
 
 const BRAND_COLUMNS = "id, slug, name, tagline, description, logo_url";
 
@@ -83,6 +106,45 @@ function toProductWithPerfume(row: PerfumeRow): ProductWithPerfume {
   };
 }
 
+type Sorted<T> = T & { sort_order: number };
+
+export type DetailRow = PerfumeRow & {
+  features: string[];
+  product_images: Sorted<{ src: string; alt: string | null }>[];
+  product_specs: Sorted<ProductSpec>[];
+  product_models: Sorted<ProductModel>[];
+};
+
+// Lists come back unordered from PostgREST; order them and drop sort_order.
+const bySortOrder = <T,>(rows: Sorted<T>[] | null | undefined): T[] =>
+  [...(rows ?? [])]
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((row) => {
+      const copy: Partial<Sorted<T>> = { ...row };
+      delete copy.sort_order;
+      return copy as T;
+    });
+
+export function toProductDetail(row: DetailRow): ProductDetail {
+  const {
+    features,
+    product_images: images,
+    product_specs: specs,
+    product_models: models,
+    ...perfumeRow
+  } = row;
+  return {
+    ...toProductWithPerfume(perfumeRow),
+    features: features ?? [],
+    images: bySortOrder(images),
+    specs: bySortOrder(specs),
+    models: bySortOrder(models).map((model) => ({
+      ...model,
+      attrs: Array.isArray(model.attrs) ? model.attrs : [],
+    })),
+  };
+}
+
 // "7.02" before "7.10"; products without a code go last.
 const byCode = (a: ProductWithPerfume, b: ProductWithPerfume) =>
   (a.perfume?.code ?? "\uffff").localeCompare(
@@ -112,7 +174,7 @@ const cachedAllProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["all-products-v3"],
+  cacheKey("all-products-v3"),
   CACHE_OPTIONS,
 );
 
@@ -149,7 +211,7 @@ const cachedFeaturedProducts = unstable_cache(
     }
     return [...flagged, ...pool.slice(0, FEATURED_COUNT - flagged.length)];
   },
-  ["featured-products-v4"],
+  cacheKey("featured-products-v4"),
   CACHE_OPTIONS,
 );
 
@@ -161,7 +223,7 @@ const cachedPageCount = unstable_cache(
     if (error) throw new Error(error.message);
     return count ? Math.ceil(count / PAGE_LIMIT) : 0;
   },
-  ["page-count"],
+  cacheKey("page-count"),
   CACHE_OPTIONS,
 );
 
@@ -197,7 +259,7 @@ const cachedCategories = unstable_cache(
     );
     return Object.values(categoryMap);
   },
-  ["categories-v2"],
+  cacheKey("categories-v2"),
   CACHE_OPTIONS,
 );
 
@@ -211,18 +273,32 @@ function toPrefixQuery(searchString: string) {
 
 // unstable_cache includes the function arguments in the cache key, so each
 // search string / category gets its own cache entry.
+// Products whose search vector matches a tsquery.
+async function searchTsv(query: string, config: "english" | "simple") {
+  const { data, error } = await getSupabase()
+    .from("products")
+    .select(PRODUCT_COLUMNS)
+    .textSearch("tsv", query, { config });
+  if (error) throw new Error(error.message);
+  return data;
+}
+
 const cachedSearchProducts = unstable_cache(
   async (searchString: string) => {
+    // A model-code search ("AG-TR", "200-10") tries the whole code first,
+    // then codes starting with it, before the ordinary word search.
+    const code = codeSearchTerm(searchString);
+    if (code) {
+      for (const query of [code, `${code}:*`]) {
+        const hits = await searchTsv(query, "simple");
+        if (hits.length > 0) return hits;
+      }
+    }
     const query = toPrefixQuery(searchString);
     if (!query) return [];
-    const { data, error } = await getSupabase()
-      .from("products")
-      .select(PRODUCT_COLUMNS)
-      .textSearch("tsv", query, { config: "english" });
-    if (error) throw new Error(error.message);
-    return data;
+    return searchTsv(query, "english");
   },
-  ["search-products-v4"],
+  cacheKey("search-products-v5"),
   CACHE_OPTIONS,
 );
 
@@ -246,22 +322,36 @@ const cachedProductsByCategory = unstable_cache(
     if (error) throw new Error(error.message);
     return data;
   },
-  ["products-by-category-v5"],
+  cacheKey("products-by-category-v5"),
   CACHE_OPTIONS,
 );
 
-const cachedProductWithPerfume = unstable_cache(
+const cachedProductDetail = unstable_cache(
   async (id: number) => {
-    const { data, error } = await getSupabase()
+    const supabase = getSupabase();
+    const { data, error } = await supabase
       .from("products")
       .select(PERFUME_COLUMNS)
       .eq("id", id)
       .maybeSingle()
       .overrideTypes<PerfumeRow, { merge: false }>();
     if (error) throw new Error(error.message);
-    return data ? toProductWithPerfume(data) : null;
+    if (!data) return null;
+
+    // Missing extras (or a failed query) only cost the gallery and tables;
+    // the product page still renders with its main image and description.
+    const { data: extras, error: extrasError } = await supabase
+      .from("products")
+      .select(DETAIL_EXTRA_COLUMNS)
+      .eq("id", id)
+      .maybeSingle()
+      .overrideTypes<Omit<DetailRow, keyof PerfumeRow>, { merge: false }>();
+    if (extrasError) {
+      console.log("Error fetching product details", extrasError.message);
+    }
+    return toProductDetail({ ...data, ...(extras ?? {}) } as DetailRow);
   },
-  ["product-with-perfume-v1"],
+  cacheKey("product-detail-v2"),
   CACHE_OPTIONS,
 );
 
@@ -274,7 +364,7 @@ const cachedBrands = unstable_cache(
     if (error) throw new Error(error.message);
     return data as Brand[];
   },
-  ["brands-v1"],
+  cacheKey("brands-v1"),
   CACHE_OPTIONS,
 );
 
@@ -288,7 +378,7 @@ const cachedBrandBySlug = unstable_cache(
     if (error) throw new Error(error.message);
     return data as Brand | null;
   },
-  ["brand-by-slug-v1"],
+  cacheKey("brand-by-slug-v1"),
   CACHE_OPTIONS,
 );
 
@@ -302,7 +392,7 @@ const cachedBrandProducts = unstable_cache(
     if (error) throw new Error(error.message);
     return (data ?? []).map(toProductWithPerfume).sort(byCode);
   },
-  ["brand-products-v1"],
+  cacheKey("brand-products-v1"),
   CACHE_OPTIONS,
 );
 
@@ -340,10 +430,11 @@ export function getProductsbyCategory(slugCategory: string) {
   );
 }
 
-// A product plus its perfume details (perfume is null for other products).
-export function getProductWithPerfume(id: number) {
+// Everything the product page shows: perfume details (null for other
+// products), feature bullets, gallery photos, specs and models.
+export function getProductDetail(id: number) {
   return orEmpty(
-    cachedProductWithPerfume(id),
+    cachedProductDetail(id),
     null,
     "Error fetching product",
   );

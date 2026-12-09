@@ -27,7 +27,7 @@ export default async function SidebarInside() {
         >
           <SidebarMenuItem>
             <CollapsibleTrigger asChild>
-              <SidebarMenuButton>
+              <SidebarMenuButton className="h-auto min-h-8 leading-snug">
                 {titleCase(category.category)}
                 <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
                 <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
