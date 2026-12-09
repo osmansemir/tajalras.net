@@ -20,7 +20,14 @@ export default function SubCategoryItem({
 
   const isActive = subCategorySlug === category;
   return (
-    <SidebarMenuSubButton onClick={handleClick} asChild isActive={isActive}>
+    <SidebarMenuSubButton
+      onClick={handleClick}
+      asChild
+      isActive={isActive}
+      // Long names ("Feed and Wood Processing") wrap onto a second line
+      // instead of being clipped by the fixed row height.
+      className="h-auto min-h-7 py-1 leading-snug"
+    >
       <Link href={`/products?category=${subCategorySlug}`}>
         {titleCase(subCategory)}
       </Link>
