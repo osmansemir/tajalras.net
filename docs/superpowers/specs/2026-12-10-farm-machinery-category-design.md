@@ -138,6 +138,6 @@ The site moves to a new Supabase project, **taj-alras-eu** (eu-central-1). It re
 
 1. Apply the schema, search and seed migrations to taj-alras-eu and regenerate `types/database.types.ts`. Nothing is live yet, so this order is safe.
 2. Ship the code and images to production. The site still reads taj-alras-db, so nothing changes for visitors.
-3. In Vercel, switch the project's Supabase connection to taj-alras-eu and redeploy. Then POST to `/api/revalidate` with the `x-revalidate-secret` header: cached data survives deploys for up to an hour, so without this the sidebar keeps showing the old database. The machines then appear.
+3. In Vercel, switch the project's Supabase connection to taj-alras-eu and redeploy. Cache keys start with the database host, so the new database starts with its own cache and the machines appear at once. Vercel's data cache is shared between production and previews and survives deploys, which is why the database is part of the key.
 4. Keep taj-alras-db paused as a rollback for a week.
 5. Check a few pages on mobile and desktop, run a search for "AG-TR", and click through each sub-category link.
