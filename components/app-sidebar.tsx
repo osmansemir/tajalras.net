@@ -17,7 +17,7 @@ export function AppSidebar({
   return (
     <Sidebar {...props}>
       <SidebarContent>
-        <SidebarGroup>
+        <SidebarGroup className="pt-6">
           <React.Suspense key="categories" fallback={<SidebarSkeleton />}>
             <SidebarInside />
           </React.Suspense>
