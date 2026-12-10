@@ -1,6 +1,7 @@
 import ProductList from "@/components/products/products-list";
 import SortSelect from "@/components/products/sort-select";
 import ProductSearch from "@/components/products/product-search";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import ProductSkeleton from "@/components/skeletons/products-skeleton";
 import { Suspense } from "react";
@@ -52,12 +53,14 @@ export default async function Page({
         {/* Both read useSearchParams. The fallback keeps the row's height. */}
         <Suspense
           fallback={
-            <Input
-              disabled
-              aria-label="Search products"
-              placeholder="Search the products…"
-              className="w-full sm:max-w-md sm:flex-1"
-            />
+            <div className="flex w-full gap-2 sm:max-w-md sm:flex-1">
+              <Input
+                disabled
+                aria-label="Search products"
+                placeholder="Search the products…"
+              />
+              <Button disabled>Search</Button>
+            </div>
           }
         >
           <ProductSearch className="w-full sm:max-w-md sm:flex-1" />
