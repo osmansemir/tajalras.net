@@ -1,4 +1,5 @@
 import type { Product } from "@/types";
+import { productHref } from "@/lib/utils";
 
 // Products listing: sort options (the ?sort= search param) and page maths
 // for the infinite scroll.
@@ -119,4 +120,33 @@ export function sortSearchResults(
     case "name-desc":
       return sorted.sort((a, b) => byName(b, a));
   }
+}
+
+// What the search box's suggestions dropdown shows for one product.
+export type Suggestion = {
+  id: number;
+  name: string;
+  subCategory: string;
+  img: string;
+  href: string;
+};
+
+// Search suggestions need at least this many characters.
+export const MIN_SUGGEST_LENGTH = 2;
+
+// The best matches first, as small objects for the dropdown.
+export function toSuggestions(
+  products: Product[],
+  search: string,
+  limit = 6,
+): Suggestion[] {
+  return sortSearchResults(products, search, "featured")
+    .slice(0, limit)
+    .map((product) => ({
+      id: product.id,
+      name: product.name,
+      subCategory: product.subCategory,
+      img: product.img,
+      href: productHref(product),
+    }));
 }

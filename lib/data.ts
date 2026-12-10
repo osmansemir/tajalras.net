@@ -12,6 +12,8 @@ import {
 import { getSupabase } from "@/lib/supabase/public";
 import { codeSearchTerm } from "@/lib/search";
 import {
+  MIN_SUGGEST_LENGTH,
+  toSuggestions,
   pageRange,
   sortOrder,
   sortSearchResults,
@@ -19,6 +21,7 @@ import {
   PAGE_SIZE,
   type ProductPage,
   type SortKey,
+  type Suggestion,
 } from "@/lib/sort";
 
 // How long cached query results are reused before Supabase is queried again.
@@ -414,6 +417,16 @@ export function getFeaturedProducts() {
 
 export function getCategories() {
   return orEmpty(cachedCategories(), [], "Error fetching categories");
+}
+
+// A few best matches for the search box's dropdown. Uses the same cached
+// search as the results page, so picking "See all results" is a cache hit.
+export async function getSearchSuggestions(
+  search: string,
+): Promise<Suggestion[]> {
+  const query = search.trim();
+  if (query.length < MIN_SUGGEST_LENGTH) return [];
+  return toSuggestions(await searchProducts(query), query);
 }
 
 export function searchProducts(searchString: string) {

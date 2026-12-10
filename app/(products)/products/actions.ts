@@ -1,7 +1,12 @@
 "use server";
 
-import { getProductPage } from "@/lib/data";
-import { parsePage, parseSort, type ProductPage } from "@/lib/sort";
+import { getProductPage, getSearchSuggestions } from "@/lib/data";
+import {
+  parsePage,
+  parseSort,
+  type ProductPage,
+  type Suggestion,
+} from "@/lib/sort";
 
 // The next page of the products listing, for the infinite scroll. The input
 // comes from the browser, so every field is checked.
@@ -19,4 +24,10 @@ export async function loadMoreProducts(input: unknown): Promise<ProductPage> {
     sort: parseSort(fields.sort),
     page: parsePage(fields.page),
   });
+}
+
+// Suggestions for the search box, as the visitor types.
+export async function suggestProducts(input: unknown): Promise<Suggestion[]> {
+  if (typeof input !== "string") return [];
+  return getSearchSuggestions(input.trim().slice(0, 100));
 }

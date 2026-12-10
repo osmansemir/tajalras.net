@@ -9,6 +9,7 @@ import {
   sortOrder,
   sortSearchResults,
   toPage,
+  toSuggestions,
 } from "@/lib/sort";
 import type { Product } from "@/types";
 
@@ -117,5 +118,28 @@ describe("sortSearchResults", () => {
   it("does not change the input", () => {
     sortSearchResults(hits, "oil", "name-asc");
     expect(hits[0].id).toBe(1);
+  });
+});
+
+describe("toSuggestions", () => {
+  const hits = Array.from({ length: 9 }, (_, i) =>
+    product(i + 1, i === 4 ? "oil press" : `palm oil ${i}`),
+  );
+
+  it("returns at most six, best match first", () => {
+    const list = toSuggestions(hits, "oil");
+    expect(list).toHaveLength(6);
+    expect(list[0].name).toBe("oil press");
+  });
+  it("keeps only what the dropdown needs, with the product link", () => {
+    expect(toSuggestions(hits, "oil press", 1)).toEqual([
+      {
+        id: 5,
+        name: "oil press",
+        subCategory: "s",
+        img: "/x.webp",
+        href: "/products/5-oil-press",
+      },
+    ]);
   });
 });
