@@ -25,7 +25,7 @@ export const modelQuoteLink = (
 
 // Contact details shown on /contact and the home page contact section.
 export const CONTACT = {
-  email: "saeed@tajalras.net",
+  email: "info@tajalras.net",
   whatsappDisplay: "+971 58 642 5868",
   address: "Dubai Pearl Building, Baniyas Square, Deira, Dubai, UAE",
   hours: "Mon–Sat, 10:00 AM–2:00 PM and 5:00 PM–9:00 PM",
