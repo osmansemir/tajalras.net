@@ -8,7 +8,7 @@ import { productHref } from "@/lib/utils";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [brands, products] = await Promise.all([
     getBrands(),
-    getProducts("", ""),
+    getProducts(),
   ]);
 
   const pages = ["/", "/products", "/about", "/contact"].map((path) => ({

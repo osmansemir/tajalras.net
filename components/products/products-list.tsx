@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import ProductCard from "./product-card";
-import { getProducts } from "@/lib/data";
+import ProductsInfiniteList from "./products-infinite-list";
+import { getProductPage } from "@/lib/data";
+import type { SortKey } from "@/lib/sort";
 import {
   Empty,
   EmptyContent,
@@ -13,13 +13,20 @@ import {
 export default async function ProductList({
   category,
   searchString,
+  sort,
 }: {
   category: string;
   searchString: string;
+  sort: SortKey;
 }) {
-  const products = await getProducts(category, searchString);
+  const initial = await getProductPage({
+    category,
+    search: searchString,
+    sort,
+    page: 0,
+  });
 
-  if (!products || products.length === 0) {
+  if (initial.products.length === 0) {
     return (
       <Empty className="py-20">
         <EmptyHeader>
@@ -42,17 +49,12 @@ export default async function ProductList({
   }
 
   return (
-    <div className="@container w-full">
-      <div
-        className={cn(
-          " grid grid-cols-2 @2xl:grid-cols-3 @5xl:grid-cols-4 @7xl:grid-cols-4 @min-[90rem]:grid-cols-5 @min-[110rem]:grid-cols-6 ",
-          "justify-center py-10 px-4 md:px-4 gap-3 md:gap-6 ",
-        )}
-      >
-        {products.map((product) => {
-          return <ProductCard key={product.id} product={product} />;
-        })}
-      </div>
-    </div>
+    <ProductsInfiniteList
+      key={`${category}|${searchString}|${sort}`}
+      initial={initial}
+      category={category}
+      search={searchString}
+      sort={sort}
+    />
   );
 }

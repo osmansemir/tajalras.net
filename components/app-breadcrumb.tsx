@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 import { generateSlug, titleCase } from "@/lib/utils";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import type { Category } from "@/types";
 
 type Crumb = { label: string; href: string };
@@ -18,7 +18,7 @@ type Crumb = { label: string; href: string };
 const categoryHref = (name: string) =>
   `/products?category=${generateSlug(name)}`;
 
-// Trail for the current ?category: a top-level category, a sub-category
+// Breadcrumb for the products listing. Trail for the current ?category: a top-level category, a sub-category
 // with its parent, or (unknown slug) just the title-cased slug.
 function trailFor(slug: string, categories: Category[]): string[] {
   for (const { category, subCategories } of categories) {
@@ -36,10 +36,6 @@ export default function AppBreadcrumb({
 }) {
   const params = useSearchParams();
   const category = params.get("category");
-  const pathname = usePathname();
-
-  // Product detail pages render their own full breadcrumb.
-  if (pathname !== "/products") return null;
 
   const crumbs: Crumb[] = [
     { label: "Products", href: "/products" },

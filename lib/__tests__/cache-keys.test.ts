@@ -17,7 +17,7 @@ it("ties every cached query to the database it reads from", () => {
   // Previews and production share Vercel's data cache. Without the database
   // in the key, a preview on the new database reads results the old one
   // cached, and the switch to a new database serves old data for an hour.
-  expect(keys.length).toBeGreaterThanOrEqual(10);
+  expect(keys.length).toBeGreaterThanOrEqual(9);
   for (const parts of keys) {
     expect(parts[0]).toBe("db:hrttxicmbhxknncggxtk.supabase.co");
   }

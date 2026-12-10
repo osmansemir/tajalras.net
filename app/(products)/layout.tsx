@@ -7,18 +7,15 @@ import {
 } from "@/components/ui/sidebar";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import AppBreadcrumb from "@/components/app-breadcrumb";
-import { Suspense } from "react";
-import { getCategories } from "@/lib/data";
 
-export default async function Layout({
+export default function Layout({
   children,
+  breadcrumb,
 }: Readonly<{
   children: React.ReactNode;
+  // Parallel route (@breadcrumb): each page's trail, in the top bar.
+  breadcrumb: React.ReactNode;
 }>) {
-  // Cached, and shared with the sidebar; the breadcrumb uses it to find a
-  // sub-category's parent.
-  const categories = await getCategories();
   return (
     <>
       <SidebarProvider>
@@ -31,11 +28,7 @@ export default async function Layout({
               orientation="vertical"
               className="mr-2 data-[orientation=vertical]:h-4"
             />
-            {/* useSearchParams needs a Suspense boundary so static pages
-                (e.g. product details) can still be prerendered. */}
-            <Suspense fallback={null}>
-              <AppBreadcrumb categories={categories} />
-            </Suspense>
+            {breadcrumb}
           </header>
           {children}
           <Footer />
