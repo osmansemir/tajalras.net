@@ -2,14 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import PerfumeDetails from "@/components/products/perfume-details";
 import ProductGallery from "@/components/products/product-gallery";
@@ -71,7 +63,6 @@ export default async function ProductPage({ params }: Props) {
   if (slug !== productSlug(product)) permanentRedirect(productHref(product));
 
   const name = titleCase(product.name);
-  const categoryHref = `/products?category=${generateSlug(product.category)}`;
   const subCategoryHref = `/products?category=${generateSlug(product.subCategory)}`;
   const inquiry = productInquiryLink(product);
   // Perfume products get extra details; everything else renders as before.
@@ -83,34 +74,6 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main role="main" className="flex-1 w-full font-sans px-4 md:px-10 py-6">
-      <Breadcrumb className="mb-6">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/products">Products</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={categoryHref}>{titleCase(product.category)}</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={subCategoryHref}>
-                {titleCase(product.subCategory)}
-              </Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{name}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
       <div className="grid gap-8 md:grid-cols-2 max-w-6xl mx-auto">
         {product.images.length > 0 ? (
           <ProductGallery images={product.images} name={name} />
