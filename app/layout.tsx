@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { fraunces, poppins } from "@/app/fonts";
 import { Toaster } from "@/components/ui/sonner";
+import BackToTop from "@/components/back-to-top";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function RootLayout({
         >
           <Toaster />
           {children}
+          <BackToTop />
         </ThemeProvider>
       </body>
     </html>
