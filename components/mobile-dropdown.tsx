@@ -18,19 +18,19 @@ export default function MobileDropdown() {
           <span className="sr-only">navigation menu</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem>
+          <DropdownMenuItem asChild>
             <Link href="/">Home</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem asChild>
             <Link href="/products">Products</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem asChild>
             <Link href={brandHref({ slug: OWN_BRAND_SLUG })}>Ségôr</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem asChild>
             <Link href="/about">About</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem asChild>
             <Link href="/contact">Contact</Link>
           </DropdownMenuItem>
           <DropdownMenuItem>

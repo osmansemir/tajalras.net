@@ -12,9 +12,9 @@ import {
 } from "@/lib/utils";
 import { PerfumeInfo, Product } from "@/types";
 
-// Matches the products listing grid (1 to 6 columns depending on width).
+// Matches the products listing grid (2 to 6 columns depending on width).
 const DEFAULT_SIZES =
-  "(max-width: 480px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, (max-width: 1800px) 25vw, 16vw";
+  "(max-width: 767px) 50vw, (max-width: 1279px) 33vw, (max-width: 1800px) 25vw, 16vw";
 
 export default function ProductCard({
   product,
@@ -46,7 +46,7 @@ export default function ProductCard({
     // card is clickable without nesting the Enquire button inside a link.
     <div
       className={cn(
-        "relative h-full flex flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground font-serif",
+        "@container/card relative h-full flex flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground font-serif",
         "transition-colors hover:border-primary/60",
         "motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5",
         "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary has-[a:focus-visible]:ring-offset-2",
@@ -115,14 +115,19 @@ export default function ProductCard({
       <div
         className={cn(
           "flex flex-1 flex-col gap-1",
-          compact ? "px-3 pb-3 pt-1" : "px-4 pb-4 pt-2",
+          compact
+            ? "px-3 pb-3 pt-1"
+            : "px-3 pb-3 pt-2 @min-[13rem]/card:px-4 @min-[13rem]/card:pb-4",
         )}
       >
         {label && <p className="text-xs text-primary">{label}</p>}
         <h3
           className={cn(
-            "font-sans font-bold leading-snug line-clamp-2",
-            compact ? "text-base" : "text-lg",
+            "font-sans font-bold leading-snug",
+            // Narrow cards get a third line so model names aren't cut off.
+            compact
+              ? "text-base line-clamp-2"
+              : "text-base line-clamp-3 @min-[13rem]/card:text-lg @min-[13rem]/card:line-clamp-2",
           )}
         >
           <Link
@@ -154,12 +159,14 @@ export default function ProductCard({
         )}
         {!compact && (
           <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
-            <span className="text-sm text-primary whitespace-nowrap">
+            {/* Narrow cards (two per row on phones) drop this: the whole
+                card is already a link, and Enquire takes the full width. */}
+            <span className="hidden text-sm text-primary whitespace-nowrap @min-[13rem]/card:inline">
               View details →
             </span>
             <Button
               size="sm"
-              className="relative z-10 bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
+              className="relative z-10 w-full @min-[13rem]/card:w-auto bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
               asChild
             >
               <a
