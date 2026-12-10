@@ -11,8 +11,15 @@ import {
 } from "@/types";
 import { getSupabase } from "@/lib/supabase/public";
 import { codeSearchTerm } from "@/lib/search";
-
-const PAGE_LIMIT = 10;
+import {
+  pageRange,
+  sortOrder,
+  sortSearchResults,
+  toPage,
+  PAGE_SIZE,
+  type ProductPage,
+  type SortKey,
+} from "@/lib/sort";
 
 // How long cached query results are reused before Supabase is queried again.
 // POST /api/revalidate (called by a Supabase webhook) refreshes it sooner.
@@ -215,18 +222,6 @@ const cachedFeaturedProducts = unstable_cache(
   CACHE_OPTIONS,
 );
 
-const cachedPageCount = unstable_cache(
-  async () => {
-    const { count, error } = await getSupabase()
-      .from("products")
-      .select("id", { count: "exact", head: true });
-    if (error) throw new Error(error.message);
-    return count ? Math.ceil(count / PAGE_LIMIT) : 0;
-  },
-  cacheKey("page-count"),
-  CACHE_OPTIONS,
-);
-
 const cachedCategories = unstable_cache(
   async () => {
     const { data: rawData, error } = await getSupabase()
@@ -302,27 +297,39 @@ const cachedSearchProducts = unstable_cache(
   CACHE_OPTIONS,
 );
 
-const cachedProductsByCategory = unstable_cache(
-  async (slugCategory: string) => {
-    // Only letters, digits and spaces survive, so the value is safe to put
-    // inside the PostgREST filter string below.
-    const category = slugCategory
-      .replace(/-/g, " ")
-      .replace(/[^\p{L}\p{N} ]/gu, "")
-      .trim();
-    if (!category) return [];
-    // Matches a sub-category (sidebar links) or a top-level category
-    // (homepage category tiles), ignoring case: stored names are not
-    // consistently lowercase (e.g. "Stationary"). ilike acts as a
-    // case-insensitive equals here, since % and _ were stripped above.
-    const { data, error } = await getSupabase()
-      .from("products")
-      .select(PRODUCT_COLUMNS)
-      .or(`subCategory.ilike."${category}",category.ilike."${category}"`);
+// Only letters, digits and spaces survive, so the value is safe to put
+// inside a PostgREST filter string.
+function categoryName(slugCategory: string) {
+  return slugCategory
+    .replace(/-/g, " ")
+    .replace(/[^\p{L}\p{N} ]/gu, "")
+    .trim();
+}
+
+// One page of the listing: all products, or one category, in `sort` order.
+const cachedProductPage = unstable_cache(
+  async (slugCategory: string, sort: SortKey, page: number) => {
+    let query = getSupabase().from("products").select(PRODUCT_COLUMNS);
+    if (slugCategory) {
+      const category = categoryName(slugCategory);
+      if (!category) return { products: [], hasMore: false };
+      // Matches a sub-category (sidebar links) or a top-level category
+      // (homepage category tiles), ignoring case: stored names are not
+      // consistently lowercase (e.g. "Stationary"). ilike acts as a
+      // case-insensitive equals here, since % and _ were stripped above.
+      query = query.or(
+        `subCategory.ilike."${category}",category.ilike."${category}"`,
+      );
+    }
+    for (const { column, ascending, nullsFirst } of sortOrder(sort)) {
+      query = query.order(column, { ascending, nullsFirst });
+    }
+    const { from, to } = pageRange(page);
+    const { data, error } = await query.range(from, to);
     if (error) throw new Error(error.message);
-    return data;
+    return toPage(data);
   },
-  cacheKey("products-by-category-v5"),
+  cacheKey("product-page-v1"),
   CACHE_OPTIONS,
 );
 
@@ -396,18 +403,13 @@ const cachedBrandProducts = unstable_cache(
   CACHE_OPTIONS,
 );
 
-export async function getProducts(category: string, searchString: string) {
-  if (searchString) return searchProducts(searchString);
-  if (category) return getProductsbyCategory(category);
+// Every product, unordered: for the sitemap and static params.
+export function getProducts() {
   return orEmpty(cachedAllProducts(), [], "Error fetching products");
 }
 
 export function getFeaturedProducts() {
   return orEmpty(cachedFeaturedProducts(), [], "Error fetching products");
-}
-
-export function getPageCount() {
-  return orEmpty(cachedPageCount(), 0, "Error fetching page count");
 }
 
 export function getCategories() {
@@ -422,10 +424,29 @@ export function searchProducts(searchString: string) {
   );
 }
 
-export function getProductsbyCategory(slugCategory: string) {
+export type ProductFilters = {
+  category: string;
+  search: string;
+  sort: SortKey;
+  page: number;
+};
+
+// One page of the /products listing. Searches fetch every match (they are
+// few) and sort and slice them here; listings page in the database.
+export async function getProductPage({
+  category,
+  search,
+  sort,
+  page,
+}: ProductFilters): Promise<ProductPage> {
+  if (search.trim()) {
+    const hits = sortSearchResults(await searchProducts(search), search, sort);
+    const from = page * PAGE_SIZE;
+    return toPage(hits.slice(from, from + PAGE_SIZE + 1));
+  }
   return orEmpty(
-    cachedProductsByCategory(slugCategory),
-    [],
+    cachedProductPage(category, sort, page),
+    { products: [], hasMore: false },
     "Error fetching products",
   );
 }

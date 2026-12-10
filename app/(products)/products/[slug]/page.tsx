@@ -30,7 +30,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 // Prebuild a page for every product; new products render on first visit.
 export async function generateStaticParams() {
-  const products = await getProducts("", "");
+  const products = await getProducts();
   return products.map((product) => ({ slug: productSlug(product) }));
 }
 
