@@ -1,5 +1,7 @@
 import ProductList from "@/components/products/products-list";
 import SortSelect from "@/components/products/sort-select";
+import ProductSearch from "@/components/products/product-search";
+import { Input } from "@/components/ui/input";
 import ProductSkeleton from "@/components/skeletons/products-skeleton";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -46,10 +48,25 @@ export default async function Page({
   return (
     <main role="main" className="flex w-full flex-col font-sans flex-1 ">
       <h1 className="sr-only">{heading}</h1>
-      <div className="flex justify-end px-4 pt-6">
-        <Suspense fallback={null}>
-          <SortSelect />
+      <div className="flex flex-wrap items-center gap-3 px-4 pt-6">
+        {/* Both read useSearchParams. The fallback keeps the row's height. */}
+        <Suspense
+          fallback={
+            <Input
+              disabled
+              aria-label="Search products"
+              placeholder="Search the products…"
+              className="w-full sm:max-w-md sm:flex-1"
+            />
+          }
+        >
+          <ProductSearch className="w-full sm:max-w-md sm:flex-1" />
         </Suspense>
+        <div className="ml-auto">
+          <Suspense fallback={null}>
+            <SortSelect />
+          </Suspense>
+        </div>
       </div>
       {/* Keyed so a new category, search or order shows the skeleton. */}
       <Suspense
