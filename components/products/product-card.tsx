@@ -148,37 +148,42 @@ export default function ProductCard({
                 {perfume.topNotes.join(", ")}
               </p>
             )}
-            <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
+            <p className="text-sm text-muted-foreground line-clamp-2">
               {shortDescription(product)}
             </p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
+          <p className="text-sm text-muted-foreground line-clamp-2">
             {shortDescription(product)}
           </p>
         )}
         {!compact && (
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
-            {/* Narrow cards (two per row on phones) drop this: the whole
-                card is already a link, and Enquire takes the full width. */}
-            <span className="hidden text-sm text-primary whitespace-nowrap @min-[13rem]/card:inline">
-              View details →
-            </span>
-            <Button
-              size="sm"
-              className="relative z-10 w-full @min-[13rem]/card:w-auto bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
-              asChild
-            >
-              <a
-                href={productInquiryLink(product)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Enquire about ${name} on WhatsApp`}
+          // mt-auto keeps the footer at the bottom of a stretched card. The
+          // description must not grow instead: line-clamp only adds the
+          // ellipsis, so a taller box shows the hidden lines cut off.
+          <div className="mt-auto pt-3">
+            <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
+              {/* Narrow cards (two per row on phones) drop this: the whole
+                  card is already a link, and Enquire takes the full width. */}
+              <span className="hidden text-sm text-primary whitespace-nowrap @min-[13rem]/card:inline">
+                View details →
+              </span>
+              <Button
+                size="sm"
+                className="relative z-10 w-full @min-[13rem]/card:w-auto bg-[#1f7a4d] text-white hover:bg-[#19663f] dark:text-white"
+                asChild
               >
-                <WhatsappIcon />
-                Enquire
-              </a>
-            </Button>
+                <a
+                  href={productInquiryLink(product)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Enquire about ${name} on WhatsApp`}
+                >
+                  <WhatsappIcon />
+                  Enquire
+                </a>
+              </Button>
+            </div>
           </div>
         )}
       </div>
